@@ -228,6 +228,9 @@
 
   /* consenso dei cookie → Google Tag Manager (consent mode v2) */
   function track(ev, p) {
+    /* senza consenso nessun evento resta in coda: GTM lo leggerebbe dopo un «Accetto» successivo */
+    let ok = false; try { ok = localStorage.getItem('pb_consent_v1') === '1'; } catch (e) {}
+    if (!ok) return;
     if (window.PB_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, p));
     else if (window.gtag) gtag('event', ev, p);
   }
