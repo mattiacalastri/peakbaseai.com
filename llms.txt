@@ -1,0 +1,25 @@
+# Peakbase AI
+
+> Peakbase AI legge il tuo sito WordPress come Google e ChatGPT e ogni settimana un agente AI riscrive titolo, descrizione e apertura della pagina che conta. Annullabile con un clic.
+
+Peakbase AI è un software SEO e GEO (Generative Engine Optimization) per le aziende con un sito WordPress e per le agenzie che seguono la SEO dei clienti. Prodotto di Astra Digital (Mattia Calastri, Verona, Italia). Sito ufficiale: https://peakbaseai.com
+
+## Pagine
+- [Home per le aziende](https://peakbaseai.com/): Peakbase AI legge il tuo sito WordPress come Google e ChatGPT e ogni settimana un agente AI riscrive titolo, descrizione e apertura della pagina che conta. Annullabile con un clic.
+- [Per le agenzie](https://peakbaseai.com/agenzie/): Per le agenzie che seguono la SEO dei clienti: Peakbase AI trova le mosse della settimana su Google e nelle risposte AI e l'Agente Contenuti le applica su WordPress. Report col tuo marchio.
+- [English home](https://peakbaseai.com/en/): Peakbase AI reads your WordPress site like Google and ChatGPT, and every week an AI agent rewrites the title, description and opening of the page that matters most. Undo in one click.
+- [For agencies](https://peakbaseai.com/en/agencies/): For agencies managing their clients' SEO: Peakbase AI finds the week's moves on Google and in AI answers, and the Content Agent applies them on WordPress. Reports under your brand.
+- [Testo completo per le AI](https://peakbaseai.com/llms-full.txt)
+
+## Cosa fa oggi
+- Legge il sito come Google e le AI: 19 regole, link rotti e spostati, pagine orfane, prontezza per le AI.
+- Prepara il piano: fino a 8 mosse della settimana in ordine di peso, ognuna con la pagina e la correzione scritta.
+- L'Agente Contenuti applica su WordPress titolo, titolo per Google, descrizione e apertura: una pagina per sito ogni 7 giorni, con la copia di com'era e il ritorno con un clic.
+- Gli Agenti Tecnico, Link e AI preparano le loro mosse; l'applicazione sul sito è in arrivo.
+- Risposte AI: pone a un assistente con ricerca web le domande dei clienti e mostra quali siti vengono citati.
+- Parole chiave e domini con volumi di ricerca, concorrenti, report col marchio dell'agenzia.
+- Piattaforme: WordPress. Shopify non è supportato per ora.
+
+## Contatti
+- Prova gratuita: https://peakbaseai.com/#prova
+- Call: https://app.mattiacalastri.com/widget/bookings/consulenza-calastri

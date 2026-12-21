@@ -1,0 +1,215 @@
+/* Peakbase AI · sito ufficiale · comportamento (21/12/2026) */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const T = window.PB_T || {};
+
+  /* menu di vetro: luce che segue il cursore */
+  const bar = $('.nav__bar');
+  if (bar && fine) bar.addEventListener('pointermove', e => {
+    const r = bar.getBoundingClientRect();
+    bar.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    bar.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  const mb = $('.menu-btn'), links = $('.nav__links');
+  if (mb) mb.addEventListener('click', () => {
+    const o = links.toggleAttribute('data-open'); mb.setAttribute('aria-expanded', o);
+  });
+  if (links) $$('a', links).forEach(a => a.addEventListener('click', () => { links.removeAttribute('data-open'); mb && mb.setAttribute('aria-expanded', 'false'); }));
+
+  /* lingua */
+  const lang = $('.lang');
+  if (lang) {
+    const b = $('button', lang);
+    b.addEventListener('click', e => { e.stopPropagation(); const o = lang.toggleAttribute('data-open'); b.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', () => { lang.removeAttribute('data-open'); b.setAttribute('aria-expanded', 'false'); });
+  }
+
+  /* pulsanti: luce sotto il cursore */
+  if (fine) $$('.btn').forEach(btn => btn.addEventListener('pointermove', e => {
+    const r = btn.getBoundingClientRect();
+    btn.style.setProperty('--bx', (e.clientX - r.left) + 'px');
+    btn.style.setProperty('--by', (e.clientY - r.top) + 'px');
+  }));
+
+  /* schede vive: inclinazione 3D, luce e bordo */
+  if (fine && !calm) $$('.live').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--lx', x * 100 + '%'); c.style.setProperty('--ly', y * 100 + '%');
+      const k = c.dataset.tilt ? +c.dataset.tilt : 4;
+      c.style.setProperty('--ty', ((x - .5) * k) + 'deg'); c.style.setProperty('--tx', ((.5 - y) * k) + 'deg');
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); });
+  });
+
+  /* mascotte: la testa segue il mouse */
+  const heads = $$('[data-follow]');
+  if (heads.length && fine && !calm) {
+    let raf = 0, mx = 0, my = 0;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
+    function look() {
+      raf = 0;
+      heads.forEach(h => {
+        const r = h.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const dx = (mx - (r.left + r.width / 2)) / innerWidth, dy = (my - (r.top + r.height / 2)) / innerHeight;
+        h.style.setProperty('--hy', Math.max(-28, Math.min(28, dx * 55)) + 'deg');
+        h.style.setProperty('--hx', Math.max(-20, Math.min(20, -dy * 40)) + 'deg');
+      });
+      const st = $('.console');
+      if (st) { const r = st.getBoundingClientRect(); const dx = (mx - (r.left + r.width / 2)) / r.width, dy = (my - (r.top + r.height / 2)) / innerHeight;
+        st.style.setProperty('--ry', (dx * 3) + 'deg'); st.style.setProperty('--rx', (-dy * 2.5) + 'deg'); }
+    }
+  }
+
+  /* occhiolino con stellina: da solo ogni tanto, e al passaggio o al tocco */
+  const winkers = $$('[data-wink]');
+  const wink = m => { if (calm || m.classList.contains('is-wink')) return; m.classList.add('is-wink'); setTimeout(() => m.classList.remove('is-wink'), 1150); };
+  winkers.forEach(m => { m.addEventListener('pointerenter', () => wink(m)); m.addEventListener('click', () => wink(m)); });
+  if (winkers.length && !calm) {
+    setTimeout(() => wink(winkers[0]), 2600);
+    setInterval(() => { const vis = winkers.filter(m => { const r = m.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); if (vis.length) wink(vis[Math.floor(Math.random() * vis.length)]); }, 7000);
+  }
+
+  /* comparsa allo scorrimento */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv,.steps').forEach(el => io.observe(el));
+
+  /* console dell'agente: scrive, salva la copia, si riporta com'era */
+  const con = $('.console:not(.board)');
+  if (con && T.demo) {
+    const D = T.demo, eds = $$('.edit', con), say = $('.mascot__say span'), serpT = $('.serp__t'), serpD = $('.serp__d');
+    const status = $('[data-status]', con), undo = $('[data-undo]', con), side = $$('.moves li', con);
+    let run = 0, applied = false;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const setOld = () => { eds.forEach((ed, i) => { $('.new', ed).textContent = ''; $('.old', ed).style.opacity = 1; ed.removeAttribute('data-on'); });
+      serpT.textContent = D.fields[0].old; serpD.textContent = D.fields[1].old; };
+    async function type(el, text, id) {
+      el.classList.add('caret');
+      for (let i = 1; i <= text.length; i++) { if (id !== run) return false; el.textContent = text.slice(0, i); await sleep(calm ? 0 : 16 + Math.random() * 22); }
+      el.classList.remove('caret'); return true;
+    }
+    async function play() {
+      const id = ++run; applied = false; setOld(); undo.disabled = true;
+      side.forEach((li, i) => { li.removeAttribute('data-done'); li.toggleAttribute('data-on', i === 0); });
+      status.textContent = D.reading; say && (say.textContent = D.sayRead);
+      await sleep(1400); if (id !== run) return;
+      status.textContent = D.writing; say && (say.textContent = D.sayWrite);
+      for (let i = 0; i < eds.length; i++) {
+        const ed = eds[i]; ed.setAttribute('data-on', ''); $('.old', ed).style.opacity = .55;
+        const ok = await type($('.new', ed), D.fields[i].new, id); if (!ok) return;
+        if (i === 0) serpT.textContent = D.fields[0].new;
+        if (i === 1) serpD.textContent = D.fields[1].new;
+        ed.removeAttribute('data-on'); await sleep(350);
+      }
+      if (id !== run) return;
+      applied = true; undo.disabled = false; status.textContent = D.done; say && (say.textContent = D.sayDone);
+      side[0].removeAttribute('data-on'); side[0].setAttribute('data-done', '');
+    }
+    undo.addEventListener('click', () => {
+      if (!applied) return; run++; applied = false; setOld();
+      status.textContent = D.restored; say && (say.textContent = D.sayRestored); undo.disabled = true;
+      side[0].removeAttribute('data-done');
+      setTimeout(() => { if (!applied) play(); }, 4200);
+    });
+    const vio = new IntersectionObserver(es => { if (es[0].isIntersecting) { vio.disconnect(); setTimeout(play, 500); } });
+    vio.observe(con);
+  }
+
+  /* piano: ogni mossa si apre */
+  $$('.mv button').forEach(b => b.addEventListener('click', () => {
+    const mv = b.closest('.mv'), o = !mv.hasAttribute('data-open');
+    $$('.mv[data-open]').forEach(m => { m.removeAttribute('data-open'); $('button', m).setAttribute('aria-expanded', 'false'); });
+    if (o) { mv.setAttribute('data-open', ''); b.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  /* risposte AI: domande d'esempio */
+  const chat = $('.chat');
+  if (chat && T.chat) {
+    const qs = $$('.chat__qs button', chat), q = $('.bubble-q', chat), a = $('.bubble-a .txt', chat), ul = $('.cites ul', chat);
+    let cid = 0;
+    async function show(i) {
+      const C = T.chat[i], id = ++cid;
+      qs.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+      q.textContent = C.q; a.textContent = ''; ul.innerHTML = '';
+      const words = C.a.split(' ');
+      for (let k = 0; k < words.length; k++) { if (id !== cid) return; a.textContent += (k ? ' ' : '') + words[k]; await new Promise(r => setTimeout(r, calm ? 0 : 28)); }
+      C.cites.forEach((c, k) => setTimeout(() => { if (id !== cid) return;
+        const li = document.createElement('li'); if (c.you) li.setAttribute('data-you', '');
+        li.innerHTML = `<i>${k + 1}</i><span></span><small></small>`; li.children[1].textContent = c.d; li.children[2].textContent = c.s;
+        ul.appendChild(li); }, k * 160));
+    }
+    qs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    const cio = new IntersectionObserver(es => { if (es[0].isIntersecting) { cio.disconnect(); show(0); } });
+    cio.observe(chat);
+  }
+
+  /* prima e dopo */
+  $$('.cmp').forEach(c => {
+    const r = $('input[type=range]', c);
+    const set = v => c.style.setProperty('--cut', v + '%');
+    r.addEventListener('input', () => set(r.value)); set(r.value);
+  });
+  $$('[data-restore]').forEach(b => b.addEventListener('click', () => {
+    const c = $('.cmp'); if (!c) return; const r = $('input', c);
+    let v = +r.value; const go = () => { v = Math.min(100, v + 4); r.value = v; c.style.setProperty('--cut', v + '%'); if (v < 100) requestAnimationFrame(go); };
+    go(); b.textContent = b.dataset.doneLabel || b.textContent; b.disabled = true;
+    setTimeout(() => { r.value = 50; c.style.setProperty('--cut', '50%'); b.disabled = false; b.textContent = b.dataset.label; }, 3500);
+  }));
+
+  /* report col marchio dell'agenzia */
+  $$('.swatches button').forEach(b => b.addEventListener('click', () => {
+    const rep = $('.report'); rep.style.setProperty('--ag', b.dataset.c);
+    $('.report__logo').textContent = b.dataset.l; $('.report__head b').textContent = b.dataset.n;
+    $$('.swatches button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+
+  /* modulo a due passi → n8n → CRM */
+  const ENDPOINT = 'https://n8n.srv1432354.hstgr.cloud/webhook/peakbase-contatti';
+  $$('form.lead').forEach(f => {
+    const more = $('.lead__more', f), msg = $('.lead__msg', f), sito = f.elements.sito;
+    const norm = v => v.trim().replace(/\s+/g, '');
+    const okSite = v => /^(https?:\/\/)?[^\s.\/]+\.[^\s]{2,}/i.test(norm(v));
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); msg.textContent = ''; msg.removeAttribute('data-k');
+      if (more.hidden) {
+        if (!okSite(sito.value)) { msg.dataset.k = 'err'; msg.textContent = T.form.badSite; sito.focus(); return; }
+        more.hidden = false; f.elements.email.focus(); track('lead_step1', {}); return;
+      }
+      const em = f.elements.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.dataset.k = 'err'; msg.textContent = T.form.badEmail; f.elements.email.focus(); return; }
+      if (!f.elements.privacy.checked) { msg.dataset.k = 'err'; msg.textContent = T.form.badPrivacy; return; }
+      const btn = $('.lead__send .btn', f); btn.disabled = true; const lab = btn.innerHTML; btn.textContent = T.form.sending;
+      const p = new URLSearchParams(location.search);
+      const body = { sito: norm(sito.value), email: em, nome: f.elements.nome.value.trim(), privacy: true,
+        consenso_testo: $('.check span', f).textContent.trim(), pubblico: f.dataset.pubblico || 'azienda', pagina: location.pathname,
+        azienda_url: f.elements.azienda_url.value, lingua: document.documentElement.lang };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { if (p.get(k)) body[k] = p.get(k); });
+      try {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' }); return; }
+        throw new Error(j.motivo || r.status);
+      } catch (err) {
+        msg.dataset.k = 'err'; msg.textContent = T.form.fail; btn.disabled = false; btn.innerHTML = lab;
+      }
+    });
+  });
+
+  /* consenso dei cookie → Google Tag Manager (consent mode v2) */
+  function track(ev, p) {
+    if (window.PB_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, p));
+    else if (window.gtag) gtag('event', ev, p);
+  }
+  const KEY = 'pb_consent_v1', ck = $('.cookie');
+  const apply = v => { window.gtag && gtag('consent', 'update', { analytics_storage: v ? 'granted' : 'denied' }); if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === null) { ck && setTimeout(() => ck.setAttribute('data-show', ''), 900); } else apply(saved === '1');
+  $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.consent === '1'; try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
+    apply(v); ck && ck.removeAttribute('data-show');
+  }));
+  $$('[data-cookie-open]').forEach(b => b.addEventListener('click', () => ck && ck.setAttribute('data-show', '')));
+})();

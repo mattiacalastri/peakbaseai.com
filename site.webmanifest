@@ -1,0 +1,20 @@
+{
+ "name": "Peakbase AI",
+ "short_name": "Peakbase",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#F6F7F3",
+ "theme_color": "#0B6B4F",
+ "icons": [
+  {
+   "src": "/assets/img/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
