@@ -178,6 +178,12 @@
     setTimeout(() => { const v0 = innerWidth < 700 ? 35 : 50; r.value = v0; c.style.setProperty('--cut', v0 + '%'); b.disabled = false; b.textContent = b.dataset.label; }, 3500);
   }));
 
+  /* prezzi: mensile o annuale */
+  $$('[data-billing]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-billing]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('[data-price]').forEach(e => e.hidden = e.dataset.price !== b.dataset.billing);
+  }));
+
   /* report col marchio dell'agenzia */
   $$('.swatches button').forEach(b => b.addEventListener('click', () => {
     const rep = $('.report'); rep.style.setProperty('--ag', b.dataset.c);

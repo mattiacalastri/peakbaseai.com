@@ -19,7 +19,7 @@ Chi cerca un'azienda come la tua chiede a Google e, sempre più spesso, a ChatGP
 
 ### Tre passi, poi lavora da solo.
 1. Collega WordPress: Scrivi l'indirizzo e collega il sito. Peakbase AI lo legge come Google e le AI: 19 controlli, link rotti e spostati, pagine orfane, prontezza per le AI.
-2. Approvi le mosse: Ogni settimana fino a 8 mosse in ordine di peso, ognuna con la pagina e la correzione già scritta. Approvi tu, da Peakbase o dal bot Telegram.
+2. Approvi le mosse: Ogni settimana fino a 8 mosse in ordine di peso, ognuna con la pagina e la correzione già scritta. Approvi tu su Peakbase, e presto anche dal bot Telegram.
 3. L'agente le fa: Col tuo sì, l'Agente Contenuti riscrive titolo, titolo per Google, descrizione e apertura della pagina che conta di più. Una pagina ogni 7 giorni.
 
 ### Gli agenti
@@ -36,7 +36,7 @@ Peakbase AI pone a un assistente con ricerca web le domande dei tuoi clienti e t
 
 ### Ogni modifica ha la sua copia. Torni com'eri con un clic.
 Prima di toccare una pagina, Peakbase AI salva com'era. Se la versione nuova non ti convince, la riporti indietro.
-- Approvi tu, prima che vada online: Ogni modifica aspetta il tuo sì, da Peakbase o dal bot Telegram.
+- Approvi tu, prima che vada online: Ogni modifica aspetta il tuo «Approva» su Peakbase; presto anche dal bot Telegram.
 - Copia di com'era, sempre: Titolo, descrizione e apertura vengono salvati prima di ogni modifica.
 - Ritorno con un clic: Dallo storico della pagina riporti la versione di prima, in un gesto.
 - Una pagina alla volta: Una pagina per sito ogni 7 giorni: vedi ogni cambiamento e il suo effetto.
@@ -47,7 +47,7 @@ Prima di toccare una pagina, Peakbase AI salva com'era. Se la versione nuova non
 **Serve un tecnico?** Basta collegare il sito WordPress. Le mosse arrivano già scritte, in ordine di peso: tu approvi e l'Agente Contenuti applica quelle di contenuto.
 **Funziona con Shopify?** Per ora WordPress. Se il tuo sito è su un'altra piattaforma, lasciaci l'indirizzo: ti avvisiamo quando arriva.
 **Cosa cambia di preciso l'agente sul sito?** Titolo, titolo per Google, descrizione e apertura di una pagina per sito ogni 7 giorni. Gli Agenti Tecnico, Link e AI preparano le loro mosse, che arriveranno sul sito nei prossimi rilasci.
-**Devo approvare ogni modifica?** Sì. Ogni modifica ti arriva da approvare, su Peakbase o sul bot Telegram, e va online solo col tuo sì. Poi resta nello storico e si annulla con un clic.
+**Devo approvare ogni modifica?** Sì. Ogni modifica ti arriva da approvare su Peakbase, e presto anche dal bot Telegram: va online solo col tuo sì. Poi resta nello storico e si annulla con un clic.
 **Mi garantite il primo posto su Google?** Le posizioni le decidono Google e le AI. Peakbase AI ti garantisce il lavoro: ogni settimana le mosse in ordine di peso e una pagina migliorata dall'Agente Contenuti, visibile e annullabile.
 **Quanto costa?** Si parte con la prova gratuita su un tuo sito. Per i piani parliamone insieme: prenota una call.
 **Lavorate anche con le agenzie?** Sì. Le agenzie lo usano sui siti dei loro clienti, con il report che porta il loro marchio. Trovi tutto nella pagina per le agenzie.
@@ -102,7 +102,7 @@ People looking for a business like yours ask Google and, more and more often, Ch
 
 ### Three steps, then it works on its own.
 1. Connect WordPress: Type your address and connect the site. Peakbase AI reads it the way Google and AI assistants do: 19 checks, broken and moved links, orphan pages, AI readiness.
-2. Approve the moves: Every week up to 8 moves ranked by weight, each with its page and the fix already written. You approve, in Peakbase or on the Telegram bot.
+2. Approve the moves: Every week up to 8 moves ranked by weight, each with its page and the fix already written. You approve in Peakbase, and soon from the Telegram bot too.
 3. The agent makes them: With your OK, the Content Agent rewrites the title, Google title, description and opening of the page that matters most. One page every 7 days.
 
 ### The agents
@@ -119,7 +119,7 @@ Peakbase AI asks a web-search assistant your customers' questions and shows you 
 
 ### Every change has its copy. Go back in one click.
 Before touching a page, Peakbase AI saves how it was. If the new version doesn't convince you, you bring the old one back.
-- You approve before it goes live: Every change waits for your OK, in Peakbase or on the Telegram bot.
+- You approve before it goes live: Every change waits for your «Approve» in Peakbase; soon from the Telegram bot too.
 - A copy of the original, always: Title, description and opening are saved before every change.
 - One-click restore: From the page history you bring back the previous version in one move.
 - One page at a time: One page per site every 7 days: you see each change and its effect.
@@ -130,7 +130,7 @@ Before touching a page, Peakbase AI saves how it was. If the new version doesn't
 **Do I need a developer?** Just connect your WordPress site. The moves arrive already written, ranked by weight: you approve and the Content Agent applies the content ones.
 **Does it work with Shopify?** WordPress for now. If your site runs on another platform, leave us the address and we'll let you know when it's supported.
 **What exactly does the agent change on my site?** Title, Google title, description and opening of one page per site every 7 days. The Technical, Link and AI Agents prepare their moves, which will reach the site in upcoming releases.
-**Do I have to approve each change?** Yes. Every change comes to you for approval, in Peakbase or on the Telegram bot, and goes live only with your OK. Then it stays in the history and can be undone in one click.
+**Do I have to approve each change?** Yes. Every change comes to you for approval in Peakbase, and soon from the Telegram bot too: it goes live only with your OK. Then it stays in the history and can be undone in one click.
 **Do you guarantee first place on Google?** Rankings are decided by Google and AI assistants. Peakbase AI guarantees the work: every week the moves ranked by weight and one page improved by the Content Agent, visible and reversible.
 **How much does it cost?** You start with a free trial on one of your sites. For plans, let's talk: book a call.
 **Do you work with agencies too?** Yes. Agencies use it on their clients' sites, with reports carrying their own brand. Everything is on the page for agencies.
