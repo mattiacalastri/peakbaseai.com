@@ -79,10 +79,10 @@ Nome e colore dell'agenzia sui report, dati separati per ogni cliente, un access
 
 ### Le domande di chi lo rivende.
 **Il cliente vede il nome Peakbase AI?** Sui piani per le agenzie il report porta il nome e il colore della tua agenzia: il cliente vede il tuo marchio e le modifiche fatte sul suo sito.
-**Funziona con Shopify?** Per ora WordPress. Gli altri siti li puoi già leggere con il controllo e il piano; le modifiche dell'agente arrivano su WordPress.
+**Funziona con Shopify?** Per ora WordPress. Se un cliente ha il sito su un'altra piattaforma, lasciaci l'indirizzo: ti avvisiamo quando arriva.
 **Cosa applica l'agente, esattamente?** L'Agente Contenuti applica titolo, titolo per Google, descrizione e apertura di una pagina per sito ogni 7 giorni, con la copia di com'era. Tecnico, Link e AI preparano le loro mosse e arriveranno sul sito nei prossimi rilasci.
 **Quanto costa per l'agenzia?** I piani per le agenzie li definiamo insieme in base al numero di siti. Si parte con la prova: prenota una call.
-**Come iniziamo?** Lascia l'email: attiviamo l'accesso e facciamo insieme la prima settimana di mosse su un sito tuo.
+**Come iniziamo?** Scrivi l'indirizzo di un sito tuo nel modulo: attiviamo l'accesso e facciamo insieme la prima settimana di mosse.
 
 ## [English] Your site's SEO, done every week by an AI agent
 
@@ -161,8 +161,8 @@ Agency name and colour on the reports, separate data for every client, one login
 
 ### What resellers ask.
 **Does the client see the Peakbase AI name?** On the agency plans the report carries your agency's name and colour: the client sees your brand and the changes made on their site.
-**Does it work with Shopify?** WordPress for now. You can already read other sites with the audit and the plan; the agent's changes land on WordPress.
+**Does it work with Shopify?** WordPress for now. If a client's site runs on another platform, leave us the address and we'll let you know when it's supported.
 **What exactly does the agent apply?** The Content Agent applies title, Google title, description and opening of one page per site every 7 days, with a copy of the original. Technical, Link and AI prepare their moves and will reach the site in upcoming releases.
 **How much does it cost for an agency?** We set agency plans together based on the number of sites. You start with the trial: book a call.
-**How do we start?** Leave your email: we activate access and do the first week of moves together on one of your sites.
+**How do we start?** Type the address of one of your sites in the form: we activate access and do the first week of moves together.
 

@@ -550,3 +550,36 @@ section{position:relative}
 .wbar--l{display:block}
 .board__row > span.board__site{display:flex}
 @media (min-width:701px){.board__row{grid-template-columns:1.3fr 1.5fr .8fr 150px}}
+
+/* revisione del designer, giro 1 (21/12) */
+.c-main{position:relative}
+.worker{position:absolute;right:-30px;top:0;z-index:4;width:60px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;transform:translate3d(0,60px,0);transition:transform .7s var(--ease),opacity .4s;pointer-events:none}
+.worker[data-on]{opacity:1}
+.worker img{width:56px;height:56px;filter:drop-shadow(0 8px 10px rgba(11,63,45,.3));animation:bob 1.6s ease-in-out infinite}
+.worker .typing{background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 6px;box-shadow:var(--sh1)}
+.edit[data-done]::after{content:"";position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B6B4F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat;animation:pop .45s var(--ease)}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.2)}}
+.agent-head img{background:transparent;padding:0}
+.fact__n{width:44px;height:44px;border-radius:14px;background:var(--lime-soft);color:var(--green-deep);display:grid;place-items:center;font:700 18px/1 var(--head);flex-shrink:0}
+.duel__card h3{font-size:clamp(1.3rem,1.9vw,1.6rem)}
+.plan__top h3 .sub{display:block;font:500 14px/1.3 var(--body);color:var(--muted);margin-top:4px}
+.plan__top h3 .sub--l{display:block;margin:0 0 2px}
+.plan__top h3 .url{overflow-wrap:anywhere}
+.plan{align-items:stretch}
+.cmp__pane{min-height:220px}
+.tile--hero .mini-moves{margin-top:24px}
+@media (max-width:900px){.nav__right{margin-left:auto}}
+@media (max-width:700px){
+  .lead__row input{flex:0 0 50px;height:50px;padding:0 14px}
+  .nav__right .btn{display:inline-flex;height:40px;padding:0 14px;font-size:14px}
+  .lang button svg{display:none}
+  .lang button{padding:0 10px}
+  .menu-btn{width:40px;height:40px}
+  .brand b{font-size:17px}
+  .brand img{width:30px;height:30px}
+  .nav__bar{gap:6px}
+  .hero h1 em{background:linear-gradient(var(--lime),var(--lime)) 0 88%/100% .22em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hero h1 em::after{display:none}
+  .c-main > .edit:nth-child(n+5){display:none}
+  .worker{right:4px;width:46px}.worker img{width:42px;height:42px}
+}

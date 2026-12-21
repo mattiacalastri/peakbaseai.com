@@ -84,7 +84,10 @@
     const status = $('[data-status]', con), undo = $('[data-undo]', con), side = $$('.moves li', con);
     let run = 0, applied = false;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const setOld = () => { eds.forEach((ed, i) => { $('.new', ed).textContent = ''; $('.old', ed).style.opacity = 1; ed.removeAttribute('data-on'); });
+    const worker = $('.worker', con);
+    const moveTo = ed => { if (!worker) return; if (!ed) { worker.removeAttribute('data-on'); return; }
+      worker.setAttribute('data-on', ''); worker.style.transform = 'translate3d(0,' + (ed.offsetTop + ed.offsetHeight / 2 - 28) + 'px,0)'; };
+    const setOld = () => { moveTo(null); eds.forEach((ed, i) => { $('.new', ed).textContent = ''; $('.old', ed).style.opacity = 1; ed.removeAttribute('data-on'); ed.removeAttribute('data-done'); });
       serpT.textContent = D.fields[0].old; serpD.textContent = D.fields[1].old; };
     async function type(el, text, id) {
       el.classList.add('caret');
@@ -98,14 +101,14 @@
       await sleep(1400); if (id !== run) return;
       status.textContent = D.writing; say && (say.textContent = D.sayWrite);
       for (let i = 0; i < eds.length; i++) {
-        const ed = eds[i]; ed.setAttribute('data-on', ''); $('.old', ed).style.opacity = .55;
+        const ed = eds[i]; ed.setAttribute('data-on', ''); $('.old', ed).style.opacity = .55; if (ed.offsetParent) moveTo(ed);
         const ok = await type($('.new', ed), D.fields[i].new, id); if (!ok) return;
         if (i === 0) serpT.textContent = D.fields[0].new;
         if (i === 1) serpD.textContent = D.fields[1].new;
-        ed.removeAttribute('data-on'); await sleep(350);
+        ed.removeAttribute('data-on'); ed.setAttribute('data-done', ''); await sleep(350);
       }
       if (id !== run) return;
-      applied = true; undo.disabled = false; status.textContent = D.done; say && (say.textContent = D.sayDone);
+      moveTo(null); applied = true; undo.disabled = false; status.textContent = D.done; say && (say.textContent = D.sayDone);
       side[0].removeAttribute('data-on'); side[0].setAttribute('data-done', '');
     }
     undo.addEventListener('click', () => {
@@ -150,13 +153,14 @@
   $$('.cmp').forEach(c => {
     const r = $('input[type=range]', c);
     const set = v => c.style.setProperty('--cut', v + '%');
+    if (innerWidth < 700) r.value = 35;
     r.addEventListener('input', () => set(r.value)); set(r.value);
   });
   $$('[data-restore]').forEach(b => b.addEventListener('click', () => {
     const c = $('.cmp'); if (!c) return; const r = $('input', c);
     let v = +r.value; const go = () => { v = Math.min(100, v + 4); r.value = v; c.style.setProperty('--cut', v + '%'); if (v < 100) requestAnimationFrame(go); };
     go(); b.textContent = b.dataset.doneLabel || b.textContent; b.disabled = true;
-    setTimeout(() => { r.value = 50; c.style.setProperty('--cut', '50%'); b.disabled = false; b.textContent = b.dataset.label; }, 3500);
+    setTimeout(() => { const v0 = innerWidth < 700 ? 35 : 50; r.value = v0; c.style.setProperty('--cut', v0 + '%'); b.disabled = false; b.textContent = b.dataset.label; }, 3500);
   }));
 
   /* report col marchio dell'agenzia */
