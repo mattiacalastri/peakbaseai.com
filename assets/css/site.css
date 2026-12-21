@@ -593,3 +593,9 @@ section{position:relative}
 .cmp__pane--old h4{color:#4f5c56}
 .cmp__pane .cmp__h{color:var(--ink);font:700 1.4rem/1.2 var(--head);letter-spacing:-.02em;margin:0 0 10px}
 .cmp__pane--old .cmp__h{color:#4f5c56;font-weight:600}
+
+/* scimmia animata */
+.monkey video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s}
+.monkey.is-video video{opacity:1}
+.monkey.is-video > img,.monkey.is-video .wink{opacity:0;transition:opacity .4s}
+.monkey video{transform:scale(1.4);transform-origin:50% 55%}

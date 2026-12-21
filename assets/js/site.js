@@ -73,6 +73,15 @@
     setInterval(() => { const vis = winkers.filter(m => { const r = m.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); if (vis.length) wink(vis[Math.floor(Math.random() * vis.length)]); }, 7000);
   }
 
+  /* scimmia animata (loop trasparente approvato da Mattia): arriva dopo il caricamento, ferma con «riduci movimento» */
+  if (!calm) addEventListener('load', () => setTimeout(() => $$('[data-video]').forEach(m => {
+    const v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.innerHTML = '<source src="/assets/video/peakbase-ai-scimmia-loop-safari.mov" type=\'video/mp4; codecs="hvc1"\'><source src="/assets/video/peakbase-ai-scimmia-loop.webm" type="video/webm">';
+    v.addEventListener('playing', () => { m.classList.add('is-video'); m.removeAttribute('data-wink'); }, { once: true });
+    m.appendChild(v); v.play && v.play().catch(() => {});
+  }), 400));
+
   /* comparsa allo scorrimento */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv,.steps').forEach(el => io.observe(el));
