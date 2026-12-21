@@ -584,3 +584,12 @@ section{position:relative}
   .worker{right:4px;width:46px}.worker img{width:42px;height:42px}
 }
 @media (max-width:700px){.cookie{padding:14px}.cookie p{font-size:13px}.cookie__btns{flex-direction:row}.cookie__btns .btn{flex:1 1 0;height:44px;font-size:14px}}
+
+/* accessibilità (Lighthouse 21/12) */
+.c-side .lbl,.c-panel .lbl{font:600 12.5px/1 var(--body);color:var(--muted);margin:2px 6px 12px}
+.cites .lbl{font:600 12.5px/1 var(--body);color:var(--muted);margin:0 0 10px}
+.foot .lbl{font:600 13.5px/1 var(--body);color:var(--muted);margin:0 0 14px}
+.edit .old{color:#69756f}
+.cmp__pane--old h4{color:#4f5c56}
+.cmp__pane .cmp__h{color:var(--ink);font:700 1.4rem/1.2 var(--head);letter-spacing:-.02em;margin:0 0 10px}
+.cmp__pane--old .cmp__h{color:#4f5c56;font-weight:600}
