@@ -246,7 +246,7 @@
   addEventListener('storage', e => {
     if (e.key !== KEY && e.key !== null) return;
     const v = e.key === null ? null : e.newValue;
-    window.PB_CONSENSO = v === '1';
-    window.gtag && gtag('consent', 'update', { analytics_storage: v === '1' ? 'granted' : 'denied' });
+    apply(v === '1');
+    if (v === null && ck) ck.setAttribute('data-show', '');  // dati cancellati: si richiede la scelta
   });
 })();
