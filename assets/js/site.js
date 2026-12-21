@@ -247,6 +247,6 @@
     if (e.key !== KEY && e.key !== null) return;
     const v = e.key === null ? null : e.newValue;
     apply(v === '1');
-    if (v === null && ck) ck.setAttribute('data-show', '');  // dati cancellati: si richiede la scelta
+    if (ck) v === null ? ck.setAttribute('data-show', '') : ck.removeAttribute('data-show');  // scelta fatta altrove: banner chiuso; dati cancellati: si richiede
   });
 })();
