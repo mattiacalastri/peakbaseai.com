@@ -97,6 +97,10 @@ Tu presenti Peakbase AI. Attivazione, assistenza e fatturazione al cliente resta
 2. Lo condividi: Mandi il link alle aziende che segui. Chi arriva dal tuo link e lascia la richiesta nella stessa visita viene registrato col tuo codice nel nostro CRM.
 3. Ricevi il 30%: Ogni mese ti mandiamo il conto dei clienti abbonati dal tuo link. Tu emetti fattura, noi paghiamo con bonifico.
 
+### La tua provvigione (Esempio)
+- Il cliente paga l'abbonamento: 100 € al mese
+- Tu ricevi il 30%: 30 € al mese
+- Per i primi 12 mesi: 360 €
 Cifre d'esempio: la provvigione è sempre il 30% di ciò che il cliente paga davvero.
 
 ### Per chi ha già la fiducia delle aziende.
@@ -104,6 +108,7 @@ Segnali il prodotto con il nostro marchio. Per rivenderlo col tuo marchio c'è l
 - Consulenti di marketing: Segui già la comunicazione di qualche azienda e vuoi offrirle anche la SEO fatta ogni settimana.
 - Web designer freelance: Consegni siti WordPress e i clienti ti chiedono come farli trovare su Google e nelle AI.
 - Piccole agenzie e reti sul territorio: Hai tanti contatti locali e preferisci segnalare un prodotto pronto invece di costruirlo.
+Vuoi rivenderlo col tuo marchio? Vai alla pagina per le agenzie: https://peakbaseai.com/agenzie/
 
 ### Le domande di chi segnala.
 **Quanto ricevo, esattamente?** Il 30% di ciò che il cliente paga per l'abbonamento, ogni mese, per i suoi primi 12 mesi di abbonamento. Se il cliente disdice prima, la provvigione si ferma con il suo ultimo pagamento.
@@ -207,6 +212,10 @@ You introduce Peakbase AI. Activation, support and billing the customer stay wit
 2. Share it: Send the link to the businesses you work with. Anyone who arrives from your link and leaves a request in the same visit is recorded with your code in our CRM.
 3. Earn 30%: Every month we send you the count of customers subscribed from your link. You invoice, we pay by bank transfer.
 
+### Your commission (Example)
+- The customer pays the subscription: €100 a month
+- You receive 30%: €30 a month
+- For the first 12 months: €360
 Example figures: the commission is always 30% of what the customer actually pays.
 
 ### For people businesses already trust.
@@ -214,6 +223,7 @@ You recommend the product under our brand. To resell it under your own brand, se
 - Marketing consultants: You already handle some businesses' communication and want to offer SEO done every week too.
 - Freelance web designers: You deliver WordPress sites and clients ask how to get found on Google and in AI answers.
 - Small agencies and local networks: You have many local contacts and prefer to recommend a ready product rather than build one.
+Want to resell it under your own brand? Go to the page for agencies: https://peakbaseai.com/en/agencies/
 
 ### What referrers ask.
 **How much do I earn, exactly?** 30% of what the customer pays for the subscription, every month, for their first 12 months of subscription. If the customer cancels earlier, the commission stops with their last payment.
