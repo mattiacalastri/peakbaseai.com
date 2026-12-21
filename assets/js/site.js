@@ -80,6 +80,8 @@
     v.innerHTML = '<source src="/assets/video/peakbase-ai-scimmia-loop-safari.mov" type=\'video/mp4; codecs="hvc1"\'><source src="/assets/video/peakbase-ai-scimmia-loop.webm" type="video/webm">';
     v.addEventListener('playing', () => { m.classList.add('is-video'); m.removeAttribute('data-wink'); }, { once: true });
     m.appendChild(v); v.play && v.play().catch(() => {});
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !document.hidden) v.play().catch(() => {}); else v.pause(); })).observe(m);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause(); });
   }), 400));
 
   /* comparsa allo scorrimento */
