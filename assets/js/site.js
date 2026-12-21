@@ -236,7 +236,10 @@
   const KEY = 'pb_consent_v1', ck = $('.cookie');
   const apply = v => { window.PB_CONSENSO = !!v; window.gtag && gtag('consent', 'update', { analytics_storage: v ? 'granted' : 'denied' }); if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  if (saved === null) { ck && setTimeout(() => ck.setAttribute('data-show', ''), 900); } else apply(saved === '1');
+  if (saved === null) { ck && setTimeout(() => {   // ricontrolla: la scelta può essere arrivata da un'altra scheda
+    let ora = null; try { ora = localStorage.getItem(KEY); } catch (e) {}
+    if (ora === null) ck.setAttribute('data-show', '');
+  }, 900); } else apply(saved === '1');
   $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.consent === '1'; try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
     apply(v); ck && ck.removeAttribute('data-show');
