@@ -15,6 +15,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://peakbaseai.com/en/partners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peakbaseai.com/partner/"/>
   </url>
+  <url><loc>https://peakbaseai.com/termini/</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://peakbaseai.com/termini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://peakbaseai.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://peakbaseai.com/termini/"/>
+  </url>
   <url><loc>https://peakbaseai.com/privacy/</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://peakbaseai.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://peakbaseai.com/en/privacy/"/>
@@ -39,6 +44,11 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://peakbaseai.com/partner/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://peakbaseai.com/en/partners/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://peakbaseai.com/partner/"/>
+  </url>
+  <url><loc>https://peakbaseai.com/en/terms/</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://peakbaseai.com/termini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://peakbaseai.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://peakbaseai.com/termini/"/>
   </url>
   <url><loc>https://peakbaseai.com/en/privacy/</loc><lastmod>2026-12-21</lastmod><priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="it" href="https://peakbaseai.com/privacy/"/>
