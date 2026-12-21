@@ -101,7 +101,9 @@
       await sleep(1400); if (id !== run) return;
       status.textContent = D.writing; say && (say.textContent = D.sayWrite);
       for (let i = 0; i < eds.length; i++) {
-        const ed = eds[i]; ed.setAttribute('data-on', ''); $('.old', ed).style.opacity = .55; if (ed.offsetParent) moveTo(ed);
+        const ed = eds[i];
+        if (!ed.offsetParent) { $('.new', ed).textContent = D.fields[i].new; ed.setAttribute('data-done', ''); continue; }
+        ed.setAttribute('data-on', ''); $('.old', ed).style.opacity = .55; if (ed.offsetParent) moveTo(ed);
         const ok = await type($('.new', ed), D.fields[i].new, id); if (!ok) return;
         if (i === 0) serpT.textContent = D.fields[0].new;
         if (i === 1) serpD.textContent = D.fields[1].new;
