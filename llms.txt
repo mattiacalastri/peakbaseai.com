@@ -10,6 +10,7 @@ Peakbase AI è un software SEO e GEO (Generative Engine Optimization) per le azi
 - [English home](https://peakbaseai.com/en/): Peakbase AI reads your WordPress site like Google and ChatGPT, and every week an AI agent rewrites the title, description and opening of the page that matters most. Undo in one click.
 - [For agencies](https://peakbaseai.com/en/agencies/): For agencies managing their clients' SEO: Peakbase AI finds the week's moves on Google and in AI answers, and the Content Agent applies them on WordPress. Reports under your brand.
 - [Programma partner](https://peakbaseai.com/partner/): Per consulenti, freelance e piccole agenzie: segnali Peakbase AI alle aziende che segui e ricevi il 30% dell'abbonamento di ogni cliente che porti, ogni mese, per 12 mesi.
+- [Partner program](https://peakbaseai.com/en/partners/): For consultants, freelancers and small agencies: recommend Peakbase AI to the businesses you work with and earn 30% of each referred customer's subscription, every month, for 12 months.
 - [Testo completo per le AI](https://peakbaseai.com/llms-full.txt)
 
 ## Cosa fa oggi

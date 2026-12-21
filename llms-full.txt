@@ -85,6 +85,29 @@ Nome e colore dell'agenzia sui report, dati separati per ogni cliente, un access
 **Quanto costa per l'agenzia?** I piani per le agenzie li definiamo insieme in base al numero di siti. Si parte con la prova: prenota una call.
 **Come iniziamo?** Scrivi l'indirizzo di un sito tuo nel modulo: attiviamo l'accesso e facciamo insieme la prima settimana di mosse.
 
+## [Italiano] Porta un cliente a Peakbase AI, ricevi il 30% per 12 mesi
+
+URL: https://peakbaseai.com/partner/
+
+Segnali Peakbase AI alle aziende che segui. Per ogni cliente che si abbona dal tuo link ricevi il 30% di quello che paga, ogni mese, per i suoi primi 12 mesi.
+
+### Tre passi, e il resto lo facciamo noi.
+1. Ti iscrivi: Compili il modulo qui sotto. Ti scriviamo con il tuo link personale, che contiene il tuo codice.
+2. Lo condividi: Mandi il link alle aziende che segui. Chi arriva dal tuo link e lascia la richiesta nella stessa visita viene registrato col tuo codice nel nostro CRM.
+3. Ricevi il 30%: Ogni mese ti mandiamo il conto dei clienti abbonati dal tuo link. Tu emetti fattura, noi paghiamo con bonifico.
+
+### Per chi ha già la fiducia delle aziende.
+- Consulenti di marketing: Segui già la comunicazione di qualche azienda e vuoi offrirle anche la SEO fatta ogni settimana.
+- Web designer freelance: Consegni siti WordPress e i clienti ti chiedono come farli trovare su Google e nelle AI.
+- Piccole agenzie e reti sul territorio: Hai tanti contatti locali e preferisci segnalare un prodotto pronto invece di costruirlo.
+
+### Le domande di chi segnala.
+**Quanto ricevo, esattamente?** Il 30% di ciò che il cliente paga per l'abbonamento, ogni mese, per i suoi primi 12 mesi di abbonamento. Se il cliente disdice prima, la provvigione si ferma con il suo ultimo pagamento.
+**Quando e come vengo pagato?** Ogni mese ti mandiamo il conto dei clienti abbonati dal tuo link e di quanto hanno pagato. Tu emetti la fattura e noi la paghiamo con bonifico. Il conteggio lo facciamo noi, a mano.
+**Come viene registrato il cliente che porto?** Il tuo link porta il tuo codice. Se il cliente arriva dal link e lascia la richiesta nella stessa visita, il codice entra nella sua scheda nel nostro CRM. Se arriva in un altro modo, segnalacelo per email prima che si abboni e lo registriamo noi.
+**Devo occuparmi dell'assistenza al cliente?** No, la seguiamo noi: attivazione, prova gratuita, assistenza e fatturazione al cliente. A te resta la presentazione.
+**Che differenza c'è con la pagina per le agenzie?** Da partner segnali Peakbase AI col nostro marchio e ricevi una provvigione. Le agenzie lo rivendono col proprio marchio sui report: trovi tutto nella pagina per le agenzie.
+
 ## [English] Your site's SEO, done every week by an AI agent
 
 URL: https://peakbaseai.com/en/
@@ -167,4 +190,27 @@ Agency name and colour on the reports, separate data for every client, one login
 **What exactly does the agent apply?** The Content Agent applies title, Google title, description and opening of one page per site every 7 days, with a copy of the original. Technical, Link and AI prepare their moves and will reach the site in upcoming releases.
 **How much does it cost for an agency?** We set agency plans together based on the number of sites. You start with the trial: book a call.
 **How do we start?** Type the address of one of your sites in the form: we activate access and do the first week of moves together.
+
+## [English] Bring a customer to Peakbase AI, earn 30% for 12 months
+
+URL: https://peakbaseai.com/en/partners/
+
+Recommend Peakbase AI to the businesses you work with. For every customer who subscribes from your link you earn 30% of what they pay, every month, for their first 12 months.
+
+### Three steps, and we handle the rest.
+1. Sign up: Fill in the form below. We'll write to you with your personal link, which carries your code.
+2. Share it: Send the link to the businesses you work with. Anyone who arrives from your link and leaves a request in the same visit is recorded with your code in our CRM.
+3. Earn 30%: Every month we send you the count of customers subscribed from your link. You invoice, we pay by bank transfer.
+
+### For people businesses already trust.
+- Marketing consultants: You already handle some businesses' communication and want to offer SEO done every week too.
+- Freelance web designers: You deliver WordPress sites and clients ask how to get found on Google and in AI answers.
+- Small agencies and local networks: You have many local contacts and prefer to recommend a ready product rather than build one.
+
+### What referrers ask.
+**How much do I earn, exactly?** 30% of what the customer pays for the subscription, every month, for their first 12 months of subscription. If the customer cancels earlier, the commission stops with their last payment.
+**When and how am I paid?** Every month we send you the count of customers subscribed from your link and what they paid. You issue an invoice and we pay it by bank transfer. We do the count ourselves, by hand.
+**How is the customer I bring recorded?** Your link carries your code. If the customer arrives from the link and leaves a request in the same visit, the code goes into their record in our CRM. If they arrive another way, tell us by email before they subscribe and we'll record it.
+**Do I have to support the customer?** No, we do: activation, free trial, support and billing the customer. You just make the introduction.
+**How is this different from the agencies page?** As a partner you recommend Peakbase AI under our brand and earn a commission. Agencies resell it under their own brand on the reports: everything is on the page for agencies.
 
