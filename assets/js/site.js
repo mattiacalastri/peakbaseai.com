@@ -242,4 +242,11 @@
     apply(v); ck && ck.removeAttribute('data-show');
   }));
   $$('[data-cookie-open]').forEach(b => b.addEventListener('click', () => ck && ck.setAttribute('data-show', '')));
+  /* revoca da un'altra scheda (o dati del sito cancellati): la scelta in memoria si riallinea */
+  addEventListener('storage', e => {
+    if (e.key !== KEY && e.key !== null) return;
+    const v = e.key === null ? null : e.newValue;
+    window.PB_CONSENSO = v === '1';
+    window.gtag && gtag('consent', 'update', { analytics_storage: v === '1' ? 'granted' : 'denied' });
+  });
 })();
