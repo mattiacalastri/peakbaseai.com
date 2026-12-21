@@ -14,7 +14,7 @@ Peakbase AI è un software SEO e GEO (Generative Engine Optimization) per le azi
 ## Cosa fa oggi
 - Legge il sito come Google e le AI: 19 regole, link rotti e spostati, pagine orfane, prontezza per le AI.
 - Prepara il piano: fino a 8 mosse della settimana in ordine di peso, ognuna con la pagina e la correzione scritta.
-- L'Agente Contenuti applica su WordPress titolo, titolo per Google, descrizione e apertura: una pagina per sito ogni 7 giorni, con la copia di com'era e il ritorno con un clic.
+- L'Agente Contenuti applica su WordPress titolo, titolo per Google, descrizione e apertura: una pagina per sito ogni 7 giorni, con la copia di com'era e il ritorno con un clic. Ogni modifica va online solo dopo l'approvazione del titolare, da Peakbase o dal bot Telegram.
 - Gli Agenti Tecnico, Link e AI preparano le loro mosse; l'applicazione sul sito è in arrivo.
 - Risposte AI: pone a un assistente con ricerca web le domande dei clienti e mostra quali siti vengono citati.
 - Parole chiave e domini con volumi di ricerca, concorrenti, report col marchio dell'agenzia.

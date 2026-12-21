@@ -19,8 +19,8 @@ Chi cerca un'azienda come la tua chiede a Google e, sempre più spesso, a ChatGP
 
 ### Tre passi, poi lavora da solo.
 1. Collega WordPress: Scrivi l'indirizzo e collega il sito. Peakbase AI lo legge come Google e le AI: 19 controlli, link rotti e spostati, pagine orfane, prontezza per le AI.
-2. Leggi le mosse: Ogni settimana fino a 8 mosse in ordine di peso, ognuna con la pagina e la correzione già scritta.
-3. L'agente le fa: L'Agente Contenuti riscrive titolo, titolo per Google, descrizione e apertura della pagina che conta di più. Una pagina ogni 7 giorni.
+2. Approvi le mosse: Ogni settimana fino a 8 mosse in ordine di peso, ognuna con la pagina e la correzione già scritta. Approvi tu, da Peakbase o dal bot Telegram.
+3. L'agente le fa: Col tuo sì, l'Agente Contenuti riscrive titolo, titolo per Google, descrizione e apertura della pagina che conta di più. Una pagina ogni 7 giorni.
 
 ### Gli agenti
 - Agente Contenuti (Attivo): Applica su WordPress titolo, titolo per Google, descrizione e apertura.
@@ -36,6 +36,7 @@ Peakbase AI pone a un assistente con ricerca web le domande dei tuoi clienti e t
 
 ### Ogni modifica ha la sua copia. Torni com'eri con un clic.
 Prima di toccare una pagina, Peakbase AI salva com'era. Se la versione nuova non ti convince, la riporti indietro.
+- Approvi tu, prima che vada online: Ogni modifica aspetta il tuo sì, da Peakbase o dal bot Telegram.
 - Copia di com'era, sempre: Titolo, descrizione e apertura vengono salvati prima di ogni modifica.
 - Ritorno con un clic: Dallo storico della pagina riporti la versione di prima, in un gesto.
 - Una pagina alla volta: Una pagina per sito ogni 7 giorni: vedi ogni cambiamento e il suo effetto.
@@ -43,10 +44,10 @@ Prima di toccare una pagina, Peakbase AI salva com'era. Se la versione nuova non
 
 ### Le domande di chi ci prova.
 **E se non mi piace la modifica?** La riporti com'era con un clic. Prima di ogni modifica Peakbase AI salva titolo, descrizione e apertura della pagina, e lo storico resta sempre a disposizione.
-**Serve un tecnico?** Basta collegare il sito WordPress. Le mosse arrivano già scritte, in ordine di peso, e l'Agente Contenuti applica da solo quelle di contenuto.
+**Serve un tecnico?** Basta collegare il sito WordPress. Le mosse arrivano già scritte, in ordine di peso: tu approvi e l'Agente Contenuti applica quelle di contenuto.
 **Funziona con Shopify?** Per ora WordPress. Se il tuo sito è su un'altra piattaforma, lasciaci l'indirizzo: ti avvisiamo quando arriva.
 **Cosa cambia di preciso l'agente sul sito?** Titolo, titolo per Google, descrizione e apertura di una pagina per sito ogni 7 giorni. Gli Agenti Tecnico, Link e AI preparano le loro mosse, che arriveranno sul sito nei prossimi rilasci.
-**Devo approvare ogni modifica?** L'agente parte da solo, una pagina alla volta. Ogni modifica resta nello storico e si annulla con un clic.
+**Devo approvare ogni modifica?** Sì. Ogni modifica ti arriva da approvare, su Peakbase o sul bot Telegram, e va online solo col tuo sì. Poi resta nello storico e si annulla con un clic.
 **Mi garantite il primo posto su Google?** Le posizioni le decidono Google e le AI. Peakbase AI ti garantisce il lavoro: ogni settimana le mosse in ordine di peso e una pagina migliorata dall'Agente Contenuti, visibile e annullabile.
 **Quanto costa?** Si parte con la prova gratuita su un tuo sito. Per i piani parliamone insieme: prenota una call.
 **Lavorate anche con le agenzie?** Sì. Le agenzie lo usano sui siti dei loro clienti, con il report che porta il loro marchio. Trovi tutto nella pagina per le agenzie.
@@ -68,7 +69,7 @@ Tutto in un elenco solo, in ordine di peso: ogni mossa ha la sua pagina e la cor
 
 ### Dal sito alle modifiche fatte, in tre passaggi.
 1. Collega il sito: Scrivi l'indirizzo e collega WordPress. La lettura rispetta le regole del sito.
-2. Leggi le mosse: Arrivano già in ordine di peso, con la pagina e la correzione scritta.
+2. Leggi le mosse: Arrivano già in ordine di peso, con la pagina e la correzione scritta, e vanno online solo dopo l'approvazione.
 3. L'agente le fa: Ogni modifica è salvata com'era e si annulla con un clic. Il cliente vede il report col tuo marchio, aggiornato ogni sette giorni.
 
 ### Il tuo marchio, il lavoro fatto dagli agenti.
@@ -101,8 +102,8 @@ People looking for a business like yours ask Google and, more and more often, Ch
 
 ### Three steps, then it works on its own.
 1. Connect WordPress: Type your address and connect the site. Peakbase AI reads it the way Google and AI assistants do: 19 checks, broken and moved links, orphan pages, AI readiness.
-2. Read the moves: Every week up to 8 moves ranked by weight, each with its page and the fix already written.
-3. The agent makes them: The Content Agent rewrites the title, Google title, description and opening of the page that matters most. One page every 7 days.
+2. Approve the moves: Every week up to 8 moves ranked by weight, each with its page and the fix already written. You approve, in Peakbase or on the Telegram bot.
+3. The agent makes them: With your OK, the Content Agent rewrites the title, Google title, description and opening of the page that matters most. One page every 7 days.
 
 ### The agents
 - Content Agent (Active): Applies title, Google title, description and opening on WordPress.
@@ -118,6 +119,7 @@ Peakbase AI asks a web-search assistant your customers' questions and shows you 
 
 ### Every change has its copy. Go back in one click.
 Before touching a page, Peakbase AI saves how it was. If the new version doesn't convince you, you bring the old one back.
+- You approve before it goes live: Every change waits for your OK, in Peakbase or on the Telegram bot.
 - A copy of the original, always: Title, description and opening are saved before every change.
 - One-click restore: From the page history you bring back the previous version in one move.
 - One page at a time: One page per site every 7 days: you see each change and its effect.
@@ -125,10 +127,10 @@ Before touching a page, Peakbase AI saves how it was. If the new version doesn't
 
 ### What people ask before trying it.
 **What if I don't like the change?** Restore the original in one click. Before every change Peakbase AI saves the page's title, description and opening, and the history is always there.
-**Do I need a developer?** Just connect your WordPress site. The moves arrive already written, ranked by weight, and the Content Agent applies the content ones by itself.
+**Do I need a developer?** Just connect your WordPress site. The moves arrive already written, ranked by weight: you approve and the Content Agent applies the content ones.
 **Does it work with Shopify?** WordPress for now. If your site runs on another platform, leave us the address and we'll let you know when it's supported.
 **What exactly does the agent change on my site?** Title, Google title, description and opening of one page per site every 7 days. The Technical, Link and AI Agents prepare their moves, which will reach the site in upcoming releases.
-**Do I have to approve each change?** The agent starts on its own, one page at a time. Every change stays in the history and can be undone in one click.
+**Do I have to approve each change?** Yes. Every change comes to you for approval, in Peakbase or on the Telegram bot, and goes live only with your OK. Then it stays in the history and can be undone in one click.
 **Do you guarantee first place on Google?** Rankings are decided by Google and AI assistants. Peakbase AI guarantees the work: every week the moves ranked by weight and one page improved by the Content Agent, visible and reversible.
 **How much does it cost?** You start with a free trial on one of your sites. For plans, let's talk: book a call.
 **Do you work with agencies too?** Yes. Agencies use it on their clients' sites, with reports carrying their own brand. Everything is on the page for agencies.
@@ -150,7 +152,7 @@ Everything in a single list, ranked by weight: each move has its page and the fi
 
 ### From the site to changes made, in three steps.
 1. Connect the site: Type the address and connect WordPress. Reading respects the site's rules.
-2. Read the moves: They arrive ranked by weight, with the page and the written fix.
+2. Read the moves: They arrive ranked by weight, with the page and the written fix, and go live only once approved.
 3. The agent makes them: Every change is saved as it was and can be undone in one click. Your client sees the report under your brand, updated every seven days.
 
 ### Your brand, the work done by the agents.
