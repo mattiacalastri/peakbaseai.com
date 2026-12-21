@@ -193,6 +193,9 @@
 
   /* modulo a due passi → n8n → CRM */
   const ENDPOINT = 'https://n8n.srv1432354.hstgr.cloud/webhook/peakbase-contatti';
+  /* codice partner: ?ref=<codice> vale per la visita in corso (sessionStorage, niente cookie) */
+  try { const r0 = new URLSearchParams(location.search).get('ref'); if (r0 && /^[a-z0-9_-]{2,40}$/i.test(r0)) sessionStorage.setItem('pb_ref', r0.toLowerCase()); } catch (e) {}
+  const refCode = () => { try { return sessionStorage.getItem('pb_ref') || ''; } catch (e) { return ''; } };
   $$('form.lead').forEach(f => {
     const more = $('.lead__more', f), msg = $('.lead__msg', f), sito = f.elements.sito;
     const norm = v => v.trim().replace(/\s+/g, '');
@@ -210,7 +213,7 @@
       const p = new URLSearchParams(location.search);
       const body = { sito: norm(sito.value), email: em, nome: f.elements.nome.value.trim(), privacy: true,
         consenso_testo: $('.check span', f).textContent.trim(), pubblico: f.dataset.pubblico || 'azienda', pagina: location.pathname,
-        azienda_url: f.elements.azienda_url.value, lingua: document.documentElement.lang };
+        azienda_url: f.elements.azienda_url.value, lingua: document.documentElement.lang, ref: refCode() };
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { if (p.get(k)) body[k] = p.get(k); });
       try {
         const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) });
