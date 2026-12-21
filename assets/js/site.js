@@ -218,7 +218,15 @@
       try {
         const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) });
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) { f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' }); return; }
+        if (r.ok && j.ok) {
+          f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' });
+          /* le aziende passano alla registrazione dell'app, col solo dominio nell'indirizzo */
+          if (window.PB_SIGNUP && (f.dataset.pubblico || 'azienda') === 'azienda') {
+            const dom = body.sito.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+            setTimeout(() => { location.href = window.PB_SIGNUP + '?domain=' + encodeURIComponent(dom); }, 1600);
+          }
+          return;
+        }
         throw new Error(j.motivo || r.status);
       } catch (err) {
         msg.dataset.k = 'err'; msg.textContent = T.form.fail; btn.disabled = false; btn.innerHTML = lab;
