@@ -229,13 +229,12 @@
   /* consenso dei cookie → Google Tag Manager (consent mode v2) */
   function track(ev, p) {
     /* senza consenso nessun evento resta in coda: GTM lo leggerebbe dopo un «Accetto» successivo */
-    let ok = false; try { ok = localStorage.getItem('pb_consent_v1') === '1'; } catch (e) {}
-    if (!ok) return;
+    if (!window.PB_CONSENSO) return;
     if (window.PB_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, p));
     else if (window.gtag) gtag('event', ev, p);
   }
   const KEY = 'pb_consent_v1', ck = $('.cookie');
-  const apply = v => { window.gtag && gtag('consent', 'update', { analytics_storage: v ? 'granted' : 'denied' }); if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
+  const apply = v => { window.PB_CONSENSO = !!v; window.gtag && gtag('consent', 'update', { analytics_storage: v ? 'granted' : 'denied' }); if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === null) { ck && setTimeout(() => ck.setAttribute('data-show', ''), 900); } else apply(saved === '1');
   $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
