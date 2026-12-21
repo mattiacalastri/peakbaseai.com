@@ -638,3 +638,34 @@ section{position:relative}
 .facts--3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.partner-hero{grid-template-columns:1fr}.facts--3{grid-template-columns:1fr}.commission__monkey{right:-6px}}
 .cm b{white-space:nowrap}
+
+/* lingua con bandierine, accesso utenti, prezzi strategici (21/12 sera) */
+.flag{width:20px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(18,33,27,.12);flex-shrink:0;display:block}
+.lang button{gap:8px;padding:0 10px 0 12px}
+.lang button .caret{width:14px;height:14px;color:var(--muted);transition:transform .2s}
+.lang[data-open] button .caret{transform:rotate(180deg)}
+.lang ul{min-width:190px}
+.lang li a{align-items:center;justify-content:flex-start;gap:10px;font-weight:500}
+.lang li a > svg:last-child:not(.flag){width:16px;height:16px;color:var(--green);margin-left:auto}
+.login{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:var(--pill);text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);transition:background .2s,color .2s}
+.login svg{width:18px;height:18px}
+.login:hover{background:rgba(11,107,79,.08);color:var(--green-deep)}
+.billing button{position:relative}
+.billing__top{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 10.5px/1 var(--body);font-style:normal;padding:4px 8px;border-radius:999px;background:var(--amber);color:#fff;letter-spacing:.02em}
+.billing{padding-top:9px}
+.price__was{font-size:15px;color:var(--muted);margin-top:6px}
+.price__was s{color:#a3261b;text-decoration-thickness:2px}
+.price__note s{color:var(--muted)}
+@media (max-width:700px){.login span{display:none}.login{padding:0 9px}}
+.nav__bar{overflow:visible}
+.lang ul{z-index:70}
+
+.nav__login{display:none}
+@media (max-width:900px){.nav__links[data-open] .nav__login{display:block;font-weight:700;color:var(--green-deep)}}
+@media (max-width:700px){
+  .lang button svg.flag{display:block}
+  .lang button .caret,.lang__code{display:none}
+  .lang button{width:40px;padding:0;justify-content:center}
+  .login{display:none}
+}
+@media (max-width:700px){.billing{width:100%;margin:-10px 0 28px}.billing button{flex:1;padding:10px 6px;white-space:nowrap;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:3px}.billing .save{margin-left:0}.price--main{order:-1}}
