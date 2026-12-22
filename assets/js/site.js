@@ -223,7 +223,7 @@
           /* le aziende passano alla registrazione dell'app, col solo dominio nell'indirizzo */
           if (window.PB_SIGNUP && (f.dataset.pubblico || 'azienda') === 'azienda') {
             const dom = body.sito.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-            setTimeout(() => { location.href = window.PB_SIGNUP + '?domain=' + encodeURIComponent(dom); }, 1600);
+            setTimeout(() => { location.href = window.PB_SIGNUP + (window.PB_SIGNUP.indexOf('?') < 0 ? '?' : '&') + 'domain=' + encodeURIComponent(dom); }, 1600);
           }
           return;
         }
