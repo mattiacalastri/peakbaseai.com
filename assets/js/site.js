@@ -12,7 +12,7 @@ function pbVersoApp(base, sito, email) {
     if (fatto) return; fatto = true;
     const u = new URL(base); u.pathname = u.pathname.replace(/\/registrati\/?$/, '/registrati/inizia');
     const fm = document.createElement('form'); fm.method = 'POST'; fm.action = u.toString(); fm.hidden = true;
-    [['email', email], ['domain', String(sito || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '')]].forEach(([n, v]) => {
+    [['email', email], ['domain', String(sito || '').replace(/^https?:\/\//i, '').split(/[/?#]/)[0]]].forEach(([n, v]) => {
       const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v || ''; fm.appendChild(i);
     });
     document.body.appendChild(fm); fm.submit();
