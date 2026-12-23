@@ -22,7 +22,7 @@ Chi cerca un'azienda come la tua chiede a Google e, sempre più spesso, a ChatGP
 2. Approvi le mosse: Ogni settimana fino a 8 mosse in ordine di peso, ognuna con la pagina e la correzione già scritta. Approvi tu su Peakbase, e presto anche dal bot Telegram.
 3. L'agente le fa: Col tuo sì, l'Agente Contenuti riscrive titolo, titolo per Google, descrizione e apertura della pagina che conta di più. Una pagina ogni 7 giorni.
 
-### Gli agenti
+### La squadra di Peaky
 - Agente Contenuti (Attivo): Applica su WordPress titolo, titolo per Google, descrizione e apertura.
 - Agente Tecnico (In arrivo): Prepara le correzioni tecniche della pagina.
 - Agente Link (In arrivo): Prepara link rotti, spostati e pagine orfane.
@@ -137,7 +137,7 @@ People looking for a business like yours ask Google and, more and more often, Ch
 2. Approve the moves: Every week up to 8 moves ranked by weight, each with its page and the fix already written. You approve in Peakbase, and soon from the Telegram bot too.
 3. The agent makes them: With your OK, the Content Agent rewrites the title, Google title, description and opening of the page that matters most. One page every 7 days.
 
-### The agents
+### Peaky's team
 - Content Agent (Active): Applies title, Google title, description and opening on WordPress.
 - Technical Agent (Coming soon): Prepares the page's technical fixes.
 - Link Agent (Coming soon): Prepares broken links, moved links and orphan pages.

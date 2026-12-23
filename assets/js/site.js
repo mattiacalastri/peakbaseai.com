@@ -269,3 +269,17 @@ function pbRegistrazione(base, sito) {
     if (ck) v === null ? ck.setAttribute('data-show', '') : ck.removeAttribute('data-show');  // scelta fatta altrove: banner chiuso; dati cancellati: si richiede
   });
 })();
+
+/* la squadra di Peaky: ognuno parte da un punto diverso del suo gesto, così non si muovono all'unisono;
+   fuori dallo schermo si fermano, e con «riduci movimento» resta il fotogramma fermo */
+(() => {
+  const pk = [...document.querySelectorAll('video[data-peaky]')];
+  if (!pk.length) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { pk.forEach(v => { v.removeAttribute('autoplay'); v.pause(); }); return; }
+  const sfasa = (v, i) => { if (v.duration) v.currentTime = (v.duration * i * 0.27) % v.duration; };
+  pk.forEach((v, i) => v.readyState >= 1 ? sfasa(v, i) : v.addEventListener('loadedmetadata', () => sfasa(v, i), { once: true }));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '120px' });
+    pk.forEach(v => io.observe(v));
+  }
+})();
