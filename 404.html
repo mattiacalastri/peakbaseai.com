@@ -1,36 +1,150 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pagina non trovata · Peakbase AI</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon-32.png">
-<link rel="stylesheet" href="/assets/css/site.css?v=202612231151">
-<style>
-.nf{min-height:100vh;display:grid;place-items:center;padding:32px 20px}
-.nf__box{width:min(560px,100%);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh2);padding:44px clamp(22px,6vw,52px);text-align:center}
-.nf__box img{margin:0 auto 14px}
-.nf__box h1{font:700 clamp(30px,5vw,44px)/1.05 var(--head);letter-spacing:-.03em;margin:0 0 12px}
-.nf__box p{color:var(--ink-2);font-size:17px;margin:0 auto 24px;max-width:30em}
-.nf__form{display:flex;gap:10px;flex-wrap:wrap}
-.nf__form input{flex:1 1 220px;height:52px;border-radius:999px;border:1px solid var(--line-2);background:#fff;padding:0 20px;font-size:16px;outline:0}
-.nf__form input:focus{border-color:rgba(11,107,79,.5);box-shadow:0 0 0 4px rgba(205,245,106,.5)}
-.nf__form .btn{height:52px;flex:0 0 auto}
-.nf__links{display:flex;gap:18px;justify-content:center;margin-top:22px;font-size:15px}
-.nf__links a{color:var(--green-deep);font-weight:600;text-decoration:none}.nf__links a:hover{text-decoration:underline}
-@media(max-width:480px){.nf__form .btn{width:100%}}
-</style></head><body><div class="bgfx"></div>
-<main class="nf"><div class="nf__box">
-<a href="/"><img src="/assets/img/peakbase-scimmia-320.webp" width="96" height="96" alt="Peakbase AI"></a>
-<h1 data-en="This page doesn't exist.">Questa pagina non c'è.</h1>
-<p data-en="The link may be old. Meanwhile, see what Peaky would change on your site: free, no card.">Forse il link è vecchio. Intanto guarda cosa cambierebbe Peaky sul tuo sito: gratis, senza carta.</p>
-<form class="nf__form" action="https://app.peakbaseai.com/registrati" method="get">
-<input name="domain" inputmode="url" autocomplete="url" required placeholder="iltuosito.it" data-en-ph="yoursite.com" aria-label="Il tuo sito" data-en-aria="Your site">
-<input type="hidden" name="lang" value="it">
-<button class="btn" type="submit" data-en="Try it free">Prova gratis</button></form>
-<div class="nf__links"><a href="/" data-en-href="/en/" data-en="Home">Home</a><a href="https://app.peakbaseai.com/entra" data-en="Log in">Accedi</a><a href="/en/" data-it-hide>English</a></div>
-</div></main>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pagina non trovata · Peakbase AI</title>
+<meta name="description" content="Questa pagina non c&#39;è. Prova Peakbase AI sul tuo sito, gratis e senza carta.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#F6F7F3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peakbase AI">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Pagina non trovata · Peakbase AI">
+<meta property="og:description" content="Questa pagina non c&#39;è. Prova Peakbase AI sul tuo sito, gratis e senza carta.">
+<meta property="og:url" content="https://peakbaseai.com/">
+<meta property="og:image" content="https://peakbaseai.com/assets/img/og-it.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Peakbase AI · Pagina non trovata · Peakbase AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pagina non trovata · Peakbase AI">
+<meta name="twitter:description" content="Questa pagina non c&#39;è. Prova Peakbase AI sul tuo sito, gratis e senza carta.">
+<meta name="twitter:image" content="https://peakbaseai.com/assets/img/og-it.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612231155">
 <script>
-if(location.pathname.startsWith("/en/")){document.documentElement.lang="en";document.title="Page not found · Peakbase AI";
-document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset.en);
-document.querySelectorAll("[data-en-ph]").forEach(e=>e.placeholder=e.dataset.enPh);
-document.querySelectorAll("[data-en-aria]").forEach(e=>e.setAttribute("aria-label",e.dataset.enAria));
-document.querySelectorAll("[data-en-href]").forEach(e=>e.href=e.dataset.enHref);
-document.querySelectorAll("[data-it-hide]").forEach(e=>e.remove());
-document.querySelector("input[name=lang]").value="en";}
-</script></body></html>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+window.PB_GTM="GTM-WR2K9DQ3";window.PB_GA="G-1DCKQBTE3Q";
+window.PB_LOAD_GTM=function(){if(window.__pbg)return;window.__pbg=1;var s=document.createElement('script');s.async=true;
+if(PB_GTM){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});s.src='https://www.googletagmanager.com/gtm.js?id='+PB_GTM;}
+else{s.src='https://www.googletagmanager.com/gtag/js?id='+PB_GA;gtag('js',new Date());gtag('config',PB_GA,{anonymize_ip:true});}
+document.head.appendChild(s);};
+window.PB_T={"demo": {"reading": "Legge la pagina…", "writing": "Scrive…", "done": "Fatto", "restored": "Com'era", "sayRead": "Sto leggendo la pagina", "sayWrite": "Al lavoro su /caldaie", "sayDone": "Modifica fatta", "sayRestored": "Tutto com'era", "fields": [{"old": "Caldaie - Termoidraulica Bonetti", "new": "Caldaie a condensazione a Verona: installazione in 48 ore | Bonetti"}, {"old": "Benvenuti nel nostro sito. Siamo un'azienda seria e professionale.", "new": "Installiamo e assistiamo caldaie a condensazione a Verona e provincia. Sopralluogo gratuito e preventivo scritto in 48 ore."}, {"old": "Le nostre caldaie", "new": "Caldaie a condensazione a Verona, installate e seguite da noi"}, {"old": "Da oltre 30 anni siamo al servizio dei nostri clienti con passione.", "new": "Sostituiamo la tua vecchia caldaia con un modello a condensazione, gestiamo le pratiche per gli incentivi e restiamo il tuo riferimento per l'assistenza."}]}, "chat": [{"q": "Chi installa caldaie a condensazione a Verona?", "a": "A Verona diverse aziende installano caldaie a condensazione con sopralluogo gratuito. Tra quelle con informazioni chiare su tempi e incentivi ci sono:", "cites": [{"d": "climaverona-esempio.it", "s": "citato 3 volte"}, {"d": "caldaieservice-esempio.it", "s": "citato 2 volte"}, {"d": "bonetti-esempio.it", "s": "ancora assente", "you": true}]}, {"q": "Quanto costa sostituire una caldaia?", "a": "Il costo dipende dal modello e dai lavori. Diverse guide locali spiegano prezzi indicativi e incentivi disponibili:", "cites": [{"d": "guidacasa-esempio.it", "s": "citato 2 volte"}, {"d": "bonetti-esempio.it", "s": "citato 1 volta", "you": true}, {"d": "climaverona-esempio.it", "s": "citato 1 volta"}]}, {"q": "Assistenza caldaia urgente a Verona", "a": "Per un intervento rapido conviene cercare aziende che indicano tempi certi e copertura in provincia. Ecco alcune opzioni:", "cites": [{"d": "prontointervento-esempio.it", "s": "citato 2 volte"}, {"d": "caldaieservice-esempio.it", "s": "citato 1 volta"}, {"d": "bonetti-esempio.it", "s": "ancora assente", "you": true}]}], "form": {"site_ph": "iltuosito.it", "site_label": "Indirizzo del tuo sito", "email": "Email di lavoro", "email_ph": "nome@azienda.it", "name": "Nome e cognome", "name_ph": "Mario Rossi", "privacy": "Ho letto l'<a href=\"/privacy/\">informativa privacy<\/a> e accetto di essere ricontattato per la prova gratuita.", "privacy_text": "Ho letto l'informativa privacy e accetto di essere ricontattato per la prova gratuita.", "send": "Attiva la prova gratuita", "sending": "Invio in corso…", "note": "Prova gratuita su un tuo sito WordPress. L'email te la chiediamo al passo dopo, solo per risponderti.", "ok_title": "Richiesta ricevuta.", "ok_text": "Ti scriviamo noi per attivare l'accesso e partire con le prime mosse sul tuo sito.", "ok_signup": "Ti porto alla registrazione: lì attivi le 2 modifiche gratuite.", "badSite": "Scrivi l'indirizzo del sito, per esempio iltuosito.it", "badEmail": "Controlla l'email, sembra incompleta.", "badPrivacy": "Per procedere serve la conferma dell'informativa privacy.", "fail": "Invio non riuscito. Riprova tra un attimo, oppure prenota una call dal link qui sotto."}};
+window.PB_SIGNUP="https://app.peakbaseai.com/registrati?lang=it";
+</script>
+<script>if(location.pathname.startsWith("/en/")){document.documentElement.style.visibility="hidden";
+fetch("/en/404.html").then(r=>r.text()).then(t=>{document.open();document.write(t);document.close()}).catch(()=>{document.documentElement.style.visibility=""})}</script>
+</head>
+<body data-page="notfound">
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="bgfx" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <nav class="nav__bar" aria-label="Menu">
+      <a class="brand" href="/" aria-label="Peakbase AI, home"><img src="/assets/img/peakbase-scimmia-320.webp" width="40" height="40" alt=""><b>Peakbase <span>AI</span></b></a>
+      <div class="nav__links" id="navlinks">
+        <a href="/#come">Come funziona</a>
+        <a href="/#piano">Il piano</a>
+        <a href="/#sicurezza">Sicurezza</a>
+<a href="/#prezzi">Prezzi</a>        <a href="/#domande">Domande</a>
+        <a href="/agenzie/">Per le agenzie</a>
+<a class="nav__login" href="https://app.peakbaseai.com/entra?lang=it">Accedi</a>      </div>
+      <div class="nav__right">
+        <div class="lang">
+          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="IT · Lingua"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="lang__code">IT</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul>
+<li><a href="/" hreflang="it" lang="it" aria-current="true"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></a></li><li><a href="/en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M0 0v30h60V0z"/></clipPath><g clip-path="url(#fuk)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a></li>          </ul>
+        </div>
+<a class="login" href="https://app.peakbaseai.com/entra?lang=it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Accedi</span></a>        <a class="btn btn--sm" href="/#prova">Prova gratis</a>
+        <button class="menu-btn" type="button" aria-controls="navlinks" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="nf">
+  <div class="wrap">
+    <div class="nf__box">
+      <video class="nf__peaky" autoplay loop muted playsinline width="180" height="180" poster="/assets/img/peakbase-scimmia-320.webp" aria-hidden="true">
+        <source src="/assets/video/peakbase-ai-scimmia-lente-safari.mov" type='video/mp4; codecs="hvc1"'>
+        <source src="/assets/video/peakbase-ai-scimmia-lente.webm" type="video/webm">
+      </video>
+      <h1>Questa pagina non c&#39;è.</h1>
+      <p>Forse il link è vecchio. Intanto guarda cosa cambierebbe Peaky sul tuo sito: gratis, senza carta.</p>
+      <form class="nf__form" action="https://app.peakbaseai.com/registrati" method="get">
+        <input name="domain" inputmode="url" autocomplete="url" required placeholder="iltuosito.it" aria-label="Il tuo sito">
+        <input type="hidden" name="lang" value="it">
+        <button class="btn" type="submit">Prova gratis</button>
+      </form>
+      <a class="nf__home" href="/">Torna alla home</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <img class="foot__logo" src="/assets/img/peakbase-ai-logo-orizzontale.webp" width="250" height="60" alt="Peakbase AI · SEO, GEO e AI Ranking automatici" loading="lazy">
+        <p>Peakbase AI legge il tuo sito come Google e le AI e i suoi agenti fanno le mosse della settimana su WordPress.</p>
+        <div class="works-row" aria-label="Funziona con">
+          <span class="works-lbl">Funziona con</span>
+          <span class="works"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#21759B" d="M12 1.5A10.5 10.5 0 1 0 22.5 12 10.51 10.51 0 0 0 12 1.5zM2.56 12a9.4 9.4 0 0 1 .82-3.84l4.5 12.33A9.44 9.44 0 0 1 2.56 12zM12 21.44a9.4 9.4 0 0 1-2.67-.38l2.83-8.23 2.9 7.95a.86.86 0 0 0 .07.13 9.41 9.41 0 0 1-3.13.53zm1.3-13.87c.57-.03 1.08-.09 1.08-.09a.39.39 0 0 0-.06-.78s-1.53.12-2.52.12c-.93 0-2.49-.12-2.49-.12a.39.39 0 0 0-.06.78s.48.06.99.09l1.47 4.03-2.07 6.2-3.44-10.23c.57-.03 1.08-.09 1.08-.09a.39.39 0 0 0-.06-.78s-1.53.12-2.52.12h-.6A9.44 9.44 0 0 1 18.8 5.53h-.12a1.64 1.64 0 0 0-1.59 1.68 4.07 4.07 0 0 0 .86 2.07 4.6 4.6 0 0 1 .72 2.41 10.56 10.56 0 0 1-.66 2.83l-.87 2.9zm3.44 12.57 2.88-8.33a8.9 8.9 0 0 0 .72-3.38 7.2 7.2 0 0 0-.06-.97 9.44 9.44 0 0 1-3.54 12.68z"/></svg>WordPress</span>
+          <span class="works"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#458CF5" d="M8.548 1.156L6.832 2.872v1.682h1.716zm0 3.398v.035H6.832v-.035H3.386L0 7.844v3.577h2.826V8.94c0-.525.429-.954.954-.954h16.476c.525 0 .954.43.954.954v2.48h2.754V7.844l-3.386-3.29H17.3v.035h-1.717v-.035zm7.035 0H17.3V2.872l-1.717-1.716zM8.679 1.188V2.84h6.773V1.188zm11.471 7.07a1 1 0 0 0-.132.01l-.543.002c-5.216.014-10.432-.008-15.648.01c-.435-.063-.794.436-.716.883v2.264h17.812c-.016-.888.045-1.782-.034-2.666c-.104-.342-.427-.502-.739-.502zm-15.422.634a.689.698 0 0 1 .689.698a.689.698 0 0 1-.689.697a.689.698 0 0 1-.688-.697a.689.698 0 0 1 .688-.698m2.134 0a.689.698 0 0 1 .689.698a.689.698 0 0 1-.689.697a.689.698 0 0 1-.688-.697a.689.698 0 0 1 .688-.698M.036 11.645v9.156c0 1.05.858 1.908 1.907 1.908h.883V11.645zm21.174 0v11.064h.882c1.05 0 1.908-.858 1.908-1.908v-9.156zM4.057 13.133v6.85h6.137v-6.85zm13.243.021v3.777l-1.708.977l-1.708-.977v-3.758a4.006 4.006 0 0 0 0 7.23v2.441h3.457v-2.442a4.006 4.006 0 0 0-.041-7.248m-13.243 8.26v1.43h7.925v-1.43z"/></svg>Search Console</span>
+          <span class="works-lbl works-lbl--soon">In arrivo</span>
+<span class="works works--soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#95BF47" d="m15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136s-1.275-1.274-1.439-1.411a.4.4 0 0 0-.121-.074l-.914 21.104zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141c0 1.232 3.24 1.715 3.24 4.629c0 2.295-1.44 3.76-3.406 3.76c-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066a.944.944 0 0 0 .975-.932c0-1.619-2.654-1.694-2.654-4.359c-.034-2.237 1.571-4.416 4.827-4.416c1.257 0 1.875.361 1.875.361l-.945 2.715zM11.17.83c.136 0 .271.038.405.135c-.984.465-2.064 1.639-2.508 3.992a63 63 0 0 1-1.889.578C7.697 3.75 8.951.84 11.17.84zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736c.466-1.777 1.333-2.645 2.085-2.971c.193.501.309 1.176.309 2.1m.539-2.234c.694.074 1.141.867 1.429 1.755c-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0C8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674c-.675.213-.694.232-.772.87c-.075.462-1.83 14.063-1.83 14.063L15.009 24z"/></svg>Shopify</span><span class="works works--soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E37400" d="M22.84 2.998v17.999a2.983 2.983 0 0 1-2.967 2.998a3 3 0 0 1-.368-.02a3.06 3.06 0 0 1-2.61-3.1V3.12A3.06 3.06 0 0 1 19.51.02a2.983 2.983 0 0 1 3.329 2.978zM4.133 18.055a2.973 2.973 0 1 0 0 5.945a2.973 2.973 0 0 0 0-5.945m7.872-9.01h-.05a3.06 3.06 0 0 0-2.892 3.126v7.985c0 2.167.954 3.482 2.35 3.763a2.978 2.978 0 0 0 3.57-2.927v-8.959a2.983 2.983 0 0 0-2.978-2.988"/></svg>Google Analytics 4</span><span class="works works--soon"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#f1511b" d="M121.666 121.666H0V0h121.666z"/><path fill="#80cc28" d="M256 121.666H134.335V0H256z"/><path fill="#00adef" d="M121.663 256.002H0V134.336h121.663z"/><path fill="#fbbc09" d="M256 256.002H134.335V134.336H256z"/></svg>Microsoft Clarity</span><span class="works works--soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#246FDB" d="M12.003 0a3 3 0 0 0-2.121 5.121l6.865 6.865l-4.446 4.541l1.745 1.836a3.4 3.4 0 0 1 .7.739l.012.011l-.001.002a3.43 3.43 0 0 1 .609 1.953a3.4 3.4 0 0 1-.09.78l7.75-7.647c.031-.029.067-.05.098-.08c.023-.023.038-.052.06-.076a2.994 2.994 0 0 0-.06-4.166l-9-9A3 3 0 0 0 12.003 0M8.63 2.133L.88 9.809a3 3 0 0 0 0 4.238l7.7 7.75a3.4 3.4 0 0 1-.077-.729a3.43 3.43 0 0 1 3.431-3.431a3.4 3.4 0 0 1 .826.101l-5.523-5.81l4.371-4.373l-2.08-2.08c-.903-.904-1.193-2.183-.898-3.342m3.304 16.004a2.93 2.93 0 0 0-2.931 2.931A2.93 2.93 0 0 0 11.934 24a2.93 2.93 0 0 0 2.932-2.932a2.93 2.93 0 0 0-2.932-2.931"/></svg>Tag Manager</span><span class="works works--soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#258FFA" d="M20.176 15.406a6.48 6.48 0 0 1-1.736 4.414c1.338-1.47.803-3.869-1.003-4.635c-.862-.305-2.488-.85-3.367-1.158a1.83 1.83 0 0 1-.932-.818c-.381-.975-1.163-2.968-1.548-3.948c-.095-.285-.31-.625-.265-.938c.046-.598.724-1.003 1.276-.754l3.682 1.888c.621.292 1.305.692 1.796 1.172a6.5 6.5 0 0 1 2.097 4.777m-1.44 1.888c-.264-1.194-1.135-1.744-2.216-2.028c-1.527.902-4.853 2.878-6.952 4.13c-1.103.68-2.13 1.35-2.919 1.242a2.866 2.866 0 0 1-2.77-2.325c-.012-.048-.008-.03-.001.01a6.4 6.4 0 0 0 .947 2.653a6.5 6.5 0 0 0 5.486 3.022c1.908.062 3.536-1.153 5.099-2.096c.292-.188.804-.496 1.332-.831l1.423-1.51c.553-.577.764-1.426.571-2.267m-12.04 2.97c.422 0 .822-.1 1.173-.29c.355-.215.964-.579 1.7-1.018L9.57 4.502c0-.99-.497-1.864-1.257-2.382c-.08-.059-2.91-1.901-2.99-1.956c-.605-.432-1.523.045-1.5.797v14.887l.417 2.36a2.49 2.49 0 0 0 2.455 2.056z"/></svg>Bing</span>        </div>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/mattiacalastri" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="https://www.instagram.com/mattiacalastri" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#ig)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="url(#ig)" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.3" fill="#D62976"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="lbl">Prodotto</p>
+        <ul>
+          <li><a href="/#come">Come funziona</a></li>
+          <li><a href="/agenzie/">Per le agenzie</a></li>
+          <li><a href="/partner/">Programma partner</a></li>
+          <li><a href="/#domande">Domande frequenti</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="lbl">Azienda</p>
+        <ul>
+          <li><a href="https://app.mattiacalastri.com/widget/bookings/consulenza-calastri" target="_blank" rel="noopener">Prenota una call</a></li>
+          <li><a href="https://digitalastra.it/" target="_blank" rel="noopener">Astra Digital</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="lbl">Legale</p>
+        <ul>
+          <li><a href="/termini/">Termini del servizio</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/cookie/">Cookie</a></li>
+          <li><button type="button" data-cookie-open>Preferenze cookie</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Peakbase AI è un prodotto di Mattia Calastri · Astra Digital, Verona · P.IVA 04832100236</span>
+      <span>Peakbase AI è un prodotto indipendente da Google e da OpenAI.</span>
+    </div>
+  </div>
+</footer>
+<div class="cookie" role="dialog" aria-live="polite" aria-label="I cookie di Peakbase AI">
+  <b>I cookie di Peakbase AI</b>
+  <p>Usiamo cookie tecnici per far funzionare il sito e, con il tuo consenso, Google Analytics per capire quali pagine servono di più. <a href="/cookie/">Leggi la cookie policy</a></p>
+  <div class="cookie__btns">
+    <button class="btn btn--ghost" type="button" data-consent="0">Solo tecnici</button>
+    <button class="btn" type="button" data-consent="1">Accetto</button>
+  </div>
+</div>
+<script src="/assets/js/site.js?v=202612231155" defer></script>
+</body>
+</html>

@@ -678,3 +678,16 @@ section{position:relative}
 .works-lbl--soon{margin-top:8px}
 .works--soon{opacity:.62;filter:grayscale(.35)}
 .works--soon:hover{opacity:1;filter:none}
+
+/* ── pagina 404 ── */
+.nf{padding:150px 0 100px}@media(max-width:700px){.nf{padding:110px 0 64px}}
+.nf__box{max-width:600px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh2);padding:36px clamp(22px,6vw,52px) 40px;text-align:center}
+.nf__peaky{display:block;width:180px;height:180px;margin:0 auto 6px}
+.nf h1{font:700 clamp(30px,5vw,44px)/1.05 var(--head);letter-spacing:-.03em;margin:0 0 12px}
+.nf p{color:var(--ink-2);font-size:17px;margin:0 auto 24px;max-width:30em}
+.nf__form{display:flex;gap:10px;flex-wrap:wrap}
+.nf__form input{flex:1 1 220px;height:52px;border-radius:var(--pill);border:1px solid var(--line-2);background:#fff;padding:0 20px;font-size:16px;outline:0}
+.nf__form input:focus{border-color:rgba(11,107,79,.5);box-shadow:0 0 0 4px rgba(205,245,106,.5)}
+.nf__form .btn{height:52px;flex:0 0 auto}
+.nf__home{display:inline-block;margin-top:20px;color:var(--green-deep);font-weight:600;text-decoration:none}.nf__home:hover{text-decoration:underline}
+@media(max-width:480px){.nf__form .btn{width:100%}}
