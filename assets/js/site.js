@@ -1,8 +1,9 @@
 /* Peakbase AI · sito ufficiale · comportamento (21/12/2026) */
 /* L'indirizzo della registrazione nell'app col dominio del modulo: dopo ?lang= il dominio si aggiunge con & */
-function pbRegistrazione(base, sito) {
+/* L'email va nel frammento (#): resta nel browser, non arriva al server né a GA, e l'app la mette nel campo */
+function pbRegistrazione(base, sito, email) {
   const dom = String(sito || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-  return base + (base.indexOf('?') < 0 ? '?' : '&') + 'domain=' + encodeURIComponent(dom);
+  return base + (base.indexOf('?') < 0 ? '?' : '&') + 'domain=' + encodeURIComponent(dom) + (email ? '#email=' + encodeURIComponent(email) : '');
 }
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -231,7 +232,7 @@ function pbRegistrazione(base, sito) {
           f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' });
           /* le aziende passano alla registrazione dell'app, col solo dominio nell'indirizzo */
           if (window.PB_SIGNUP && (f.dataset.pubblico || 'azienda') === 'azienda') {
-            setTimeout(() => { location.href = pbRegistrazione(window.PB_SIGNUP, body.sito); }, 1600);
+            setTimeout(() => { location.href = pbRegistrazione(window.PB_SIGNUP, body.sito, body.email); }, 1600);
           }
           return;
         }
