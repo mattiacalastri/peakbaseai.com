@@ -250,22 +250,29 @@ function pbRegistrazione(base, sito) {
     else if (window.gtag) gtag('event', ev, p);
   }
   const KEY = 'pb_consent_v1', ck = $('.cookie');
-  const apply = v => { window.PB_CONSENSO = !!v; window.gtag && gtag('consent', 'update', { analytics_storage: v ? 'granted' : 'denied' }); if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
+  /* la scelta vale anche per app.peakbaseai.com: il cookie pb_consent sul dominio radice la porta all'app (localStorage non attraversa i sottodomini) */
+  const shareConsent = v => { try {
+    const dom = /(^|\.)peakbaseai\.com$/.test(location.hostname) ? '; domain=.peakbaseai.com' : '';
+    document.cookie = 'pb_consent=' + (v === null ? '; max-age=0' : (v ? '1' : '0') + '; max-age=15552000') + dom + '; path=/; SameSite=Lax; Secure';
+  } catch (e) {} };
+  const apply = v => { window.PB_CONSENSO = !!v; const g = v ? 'granted' : 'denied';
+    window.gtag && gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
+    if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === null) { ck && setTimeout(() => {   // ricontrolla: la scelta può essere arrivata da un'altra scheda
     let ora = null; try { ora = localStorage.getItem(KEY); } catch (e) {}
     if (ora === null) ck.setAttribute('data-show', '');
-  }, 900); } else apply(saved === '1');
+  }, 900); } else { apply(saved === '1'); shareConsent(saved === '1'); }
   $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.consent === '1'; try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
-    apply(v); ck && ck.removeAttribute('data-show');
+    apply(v); shareConsent(v); ck && ck.removeAttribute('data-show');
   }));
   $$('[data-cookie-open]').forEach(b => b.addEventListener('click', () => ck && ck.setAttribute('data-show', '')));
   /* revoca da un'altra scheda (o dati del sito cancellati): la scelta in memoria si riallinea */
   addEventListener('storage', e => {
     if (e.key !== KEY && e.key !== null) return;
     const v = e.key === null ? null : e.newValue;
-    apply(v === '1');
+    apply(v === '1'); shareConsent(v === null ? null : v === '1');
     if (ck) v === null ? ck.setAttribute('data-show', '') : ck.removeAttribute('data-show');  // scelta fatta altrove: banner chiuso; dati cancellati: si richiede
   });
 })();
