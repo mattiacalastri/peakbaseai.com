@@ -27,7 +27,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=202612231155">
+<link rel="stylesheet" href="/assets/css/site.css?v=202612231158">
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
@@ -40,7 +40,8 @@ window.PB_T={"demo": {"reading": "Legge la pagina…", "writing": "Scrive…", "
 window.PB_SIGNUP="https://app.peakbaseai.com/registrati?lang=it";
 </script>
 <script>if(location.pathname.startsWith("/en/")){document.documentElement.style.visibility="hidden";
-fetch("/en/404.html").then(r=>r.text()).then(t=>{document.open();document.write(t);document.close()}).catch(()=>{document.documentElement.style.visibility=""})}</script>
+var pbShow=function(){document.documentElement.style.visibility=""},pbC=new AbortController(),pbT=setTimeout(function(){pbC.abort();pbShow()},3000);
+fetch("/en/404.html",{signal:pbC.signal}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(pbT);document.open();document.write(t);document.close()}).catch(pbShow)}</script>
 </head>
 <body data-page="notfound">
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -145,6 +146,6 @@ fetch("/en/404.html").then(r=>r.text()).then(t=>{document.open();document.write(
     <button class="btn" type="button" data-consent="1">Accetto</button>
   </div>
 </div>
-<script src="/assets/js/site.js?v=202612231155" defer></script>
+<script src="/assets/js/site.js?v=202612231158" defer></script>
 </body>
 </html>
