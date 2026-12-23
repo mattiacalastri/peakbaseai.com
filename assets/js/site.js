@@ -249,14 +249,16 @@ function pbRegistrazione(base, sito) {
     if (window.PB_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, p));
     else if (window.gtag) gtag('event', ev, p);
   }
-  const KEY = 'pb_consent_v1', ck = $('.cookie');
+  /* v2 dal 23/12/2026: il consenso copre anche la misura di Google Ads; la scelta v1 (solo Analytics) non vale per gli annunci, quindi si richiede */
+  const KEY = 'pb_consent_v2', ck = $('.cookie');
+  try { localStorage.removeItem('pb_consent_v1'); } catch (e) {}
   /* la scelta vale anche per app.peakbaseai.com: il cookie pb_consent sul dominio radice la porta all'app (localStorage non attraversa i sottodomini) */
   const shareConsent = v => { try {
     const dom = /(^|\.)peakbaseai\.com$/.test(location.hostname) ? '; domain=.peakbaseai.com' : '';
     document.cookie = 'pb_consent=' + (v === null ? '; max-age=0' : (v ? '1' : '0') + '; max-age=15552000') + dom + '; path=/; SameSite=Lax; Secure';
   } catch (e) {} };
   const apply = v => { window.PB_CONSENSO = !!v; const g = v ? 'granted' : 'denied';
-    window.gtag && gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
+    window.gtag && gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: 'denied' });   // misura sì, personalizzazione degli annunci no
     if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === null) { ck && setTimeout(() => {   // ricontrolla: la scelta può essere arrivata da un'altra scheda
