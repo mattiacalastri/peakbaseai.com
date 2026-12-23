@@ -60,8 +60,12 @@ function pbRegistrazione(base, sito) {
       heads.forEach(h => {
         const r = h.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
         const dx = (mx - (r.left + r.width / 2)) / innerWidth, dy = (my - (r.top + r.height / 2)) / innerHeight;
-        h.style.setProperty('--hy', Math.max(-28, Math.min(28, dx * 55)) + 'deg');
-        h.style.setProperty('--hx', Math.max(-20, Math.min(20, -dy * 40)) + 'deg');
+        // la scimmia è un'immagine piatta: ruotarla in 3D la stira e si vede il 2D. Segue il mouse col corpo:
+        // si sposta di qualche pixel verso il puntatore e piega la testa nel piano, come chi si sporge a guardare.
+        const cl = (v, m) => Math.max(-m, Math.min(m, v));
+        h.style.setProperty('--px', cl(dx * 26, 9) + 'px');
+        h.style.setProperty('--py', cl(dy * 20, 6) + 'px');
+        h.style.setProperty('--rz', cl(dx * 16, 7) + 'deg');
       });
       const st = $('.console');
       if (st) { const r = st.getBoundingClientRect(); const dx = (mx - (r.left + r.width / 2)) / r.width, dy = (my - (r.top + r.height / 2)) / innerHeight;
