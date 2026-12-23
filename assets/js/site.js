@@ -256,7 +256,8 @@ function pbRegistrazione(base, sito, email) {
   /* la scelta vale anche per app.peakbaseai.com: il cookie pb_consent sul dominio radice la porta all'app (localStorage non attraversa i sottodomini) */
   const shareConsent = v => { try {
     const dom = /(^|\.)peakbaseai\.com$/.test(location.hostname) ? '; domain=.peakbaseai.com' : '';
-    document.cookie = 'pb_consent=' + (v === null ? '; max-age=0' : (v ? 'v3.1' : 'v3.0') + '; max-age=15552000')   // valore con la versione: l'app accetta solo v3.1 + dom + '; path=/; SameSite=Lax; Secure';
+    // valore con la versione: l'app accetta solo v3.1
+    document.cookie = 'pb_consent=' + (v === null ? '; max-age=0' : (v ? 'v3.1' : 'v3.0') + '; max-age=15552000') + dom + '; path=/; SameSite=Lax; Secure';
   } catch (e) {} };
   const apply = v => { window.PB_CONSENSO = !!v; const g = v ? 'granted' : 'denied';
     window.gtag && gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: 'denied' });   // misura sì, personalizzazione degli annunci no
