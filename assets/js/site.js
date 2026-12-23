@@ -232,7 +232,9 @@ function pbRegistrazione(base, sito, email) {
           f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' });
           /* le aziende passano alla registrazione dell'app, col solo dominio nell'indirizzo */
           if (window.PB_SIGNUP && (f.dataset.pubblico || 'azienda') === 'azienda') {
-            setTimeout(() => { location.href = pbRegistrazione(window.PB_SIGNUP, body.sito, body.email); }, 1600);
+            /* l'email NON si passa più (23/12, prova dal vivo): il frammento sopravvive ai reindirizzamenti dell'app
+               e il pixel di Meta l'ha letto dall'indirizzo di /benvenuto. Torna solo quando l'app lo toglie prima di ogni script. */
+            setTimeout(() => { location.href = pbRegistrazione(window.PB_SIGNUP, body.sito); }, 1600);
           }
           return;
         }
