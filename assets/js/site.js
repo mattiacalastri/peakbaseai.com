@@ -1,9 +1,22 @@
 /* Peakbase AI · sito ufficiale · comportamento (21/12/2026) */
 /* L'indirizzo della registrazione nell'app col dominio del modulo: dopo ?lang= il dominio si aggiunge con & */
-/* Solo il dominio: l'email nel frammento (#email=) è finita nel pixel di Meta il 23/12, e non si passa più */
+/* Solo il dominio nell'indirizzo: l'email nel frammento è finita nel pixel di Meta il 23/12; ora va nel corpo di un POST (pbVersoApp) */
 function pbRegistrazione(base, sito) {
   const dom = String(sito || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
   return base + (base.indexOf('?') < 0 ? '?' : '&') + 'domain=' + encodeURIComponent(dom);
+}
+/* Passaggio all'app con email e sito nel corpo di un POST (mai nell'indirizzo): una volta sola anche se si clicca e scade il tempo */
+function pbVersoApp(base, sito, email) {
+  let fatto = false;
+  return () => {
+    if (fatto) return; fatto = true;
+    const u = new URL(base); u.pathname = u.pathname.replace(/\/registrati\/?$/, '/registrati/inizia');
+    const fm = document.createElement('form'); fm.method = 'POST'; fm.action = u.toString(); fm.hidden = true;
+    [['email', email], ['domain', String(sito || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '')]].forEach(([n, v]) => {
+      const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v || ''; fm.appendChild(i);
+    });
+    document.body.appendChild(fm); fm.submit();
+  };
 }
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -230,11 +243,13 @@ function pbRegistrazione(base, sito) {
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.ok) {
           f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' });
-          /* le aziende passano alla registrazione dell'app, col solo dominio nell'indirizzo */
+          /* le aziende passano alla registrazione dell'app con email e sito già scritti (Mattia, 23/12: «evita che venga chiesta
+             una seconda volta, salvala prima»). Viaggiano nel corpo di un POST a /registrati/inizia, che li tiene nella sessione:
+             mai nell'indirizzo, da dove il 23/12 il pixel di Meta aveva letto l'email. */
           if (window.PB_SIGNUP && (f.dataset.pubblico || 'azienda') === 'azienda') {
-            /* l'email NON si passa più (23/12, prova dal vivo): il frammento sopravvive ai reindirizzamenti dell'app
-               e il pixel di Meta l'ha letto dall'indirizzo di /benvenuto. Torna solo quando l'app lo toglie prima di ogni script. */
-            setTimeout(() => { location.href = pbRegistrazione(window.PB_SIGNUP, body.sito); }, 1600);
+            const vai = pbVersoApp(window.PB_SIGNUP, body.sito, body.email);
+            const go = $('.lead__go', f); if (go) go.addEventListener('click', vai, { once: true });
+            setTimeout(vai, calm ? 400 : 1400);
           }
           return;
         }
