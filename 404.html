@@ -1,8 +1,36 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pagina non trovata · Peakbase AI</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon-32.png">
-<link rel="stylesheet" href="/assets/css/site.css?v=202612230002"></head><body><div class="bgfx"></div>
-<section class="legal"><div class="wrap"><div class="legal__box live" style="text-align:center">
-<img src="/assets/img/peakbase-scimmia-320.webp" width="120" height="120" alt="" style="margin:0 auto 18px">
-<h1>Questa pagina si è spostata.</h1><p class="upd">This page has moved.</p>
-<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="/">Vai alla home</a><a class="btn btn--ghost" href="/en/">English</a></p>
-</div></div></section></body></html>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612231151">
+<style>
+.nf{min-height:100vh;display:grid;place-items:center;padding:32px 20px}
+.nf__box{width:min(560px,100%);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh2);padding:44px clamp(22px,6vw,52px);text-align:center}
+.nf__box img{margin:0 auto 14px}
+.nf__box h1{font:700 clamp(30px,5vw,44px)/1.05 var(--head);letter-spacing:-.03em;margin:0 0 12px}
+.nf__box p{color:var(--ink-2);font-size:17px;margin:0 auto 24px;max-width:30em}
+.nf__form{display:flex;gap:10px;flex-wrap:wrap}
+.nf__form input{flex:1 1 220px;height:52px;border-radius:999px;border:1px solid var(--line-2);background:#fff;padding:0 20px;font-size:16px;outline:0}
+.nf__form input:focus{border-color:rgba(11,107,79,.5);box-shadow:0 0 0 4px rgba(205,245,106,.5)}
+.nf__form .btn{height:52px;flex:0 0 auto}
+.nf__links{display:flex;gap:18px;justify-content:center;margin-top:22px;font-size:15px}
+.nf__links a{color:var(--green-deep);font-weight:600;text-decoration:none}.nf__links a:hover{text-decoration:underline}
+@media(max-width:480px){.nf__form .btn{width:100%}}
+</style></head><body><div class="bgfx"></div>
+<main class="nf"><div class="nf__box">
+<a href="/"><img src="/assets/img/peakbase-scimmia-320.webp" width="96" height="96" alt="Peakbase AI"></a>
+<h1 data-en="This page doesn't exist.">Questa pagina non c'è.</h1>
+<p data-en="The link may be old. Meanwhile, see what Peaky would change on your site: free, no card.">Forse il link è vecchio. Intanto guarda cosa cambierebbe Peaky sul tuo sito: gratis, senza carta.</p>
+<form class="nf__form" action="https://app.peakbaseai.com/registrati" method="get">
+<input name="domain" inputmode="url" autocomplete="url" required placeholder="iltuosito.it" data-en-ph="yoursite.com" aria-label="Il tuo sito" data-en-aria="Your site">
+<input type="hidden" name="lang" value="it">
+<button class="btn" type="submit" data-en="Try it free">Prova gratis</button></form>
+<div class="nf__links"><a href="/" data-en-href="/en/" data-en="Home">Home</a><a href="https://app.peakbaseai.com/entra" data-en="Log in">Accedi</a><a href="/en/" data-it-hide>English</a></div>
+</div></main>
+<script>
+if(location.pathname.startsWith("/en/")){document.documentElement.lang="en";document.title="Page not found · Peakbase AI";
+document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset.en);
+document.querySelectorAll("[data-en-ph]").forEach(e=>e.placeholder=e.dataset.enPh);
+document.querySelectorAll("[data-en-aria]").forEach(e=>e.setAttribute("aria-label",e.dataset.enAria));
+document.querySelectorAll("[data-en-href]").forEach(e=>e.href=e.dataset.enHref);
+document.querySelectorAll("[data-it-hide]").forEach(e=>e.remove());
+document.querySelector("input[name=lang]").value="en";}
+</script></body></html>
