@@ -250,9 +250,9 @@ function pbRegistrazione(base, sito, email) {
     if (window.PB_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, p));
     else if (window.gtag) gtag('event', ev, p);
   }
-  /* v2 dal 23/12/2026: il consenso copre anche la misura di Google Ads; la scelta v1 (solo Analytics) non vale per gli annunci, quindi si richiede */
-  const KEY = 'pb_consent_v2', ck = $('.cookie');
-  try { localStorage.removeItem('pb_consent_v1'); } catch (e) {}
+  /* v3 dal 23/12/2026: il consenso copre Analytics, Google Ads e il pixel di Meta; le scelte v1 (solo Analytics) e v2 (senza Meta) non valgono più, quindi si richiede */
+  const KEY = 'pb_consent_v3', ck = $('.cookie');
+  try { localStorage.removeItem('pb_consent_v1'); localStorage.removeItem('pb_consent_v2'); } catch (e) {}
   /* la scelta vale anche per app.peakbaseai.com: il cookie pb_consent sul dominio radice la porta all'app (localStorage non attraversa i sottodomini) */
   const shareConsent = v => { try {
     const dom = /(^|\.)peakbaseai\.com$/.test(location.hostname) ? '; domain=.peakbaseai.com' : '';
@@ -260,6 +260,7 @@ function pbRegistrazione(base, sito, email) {
   } catch (e) {} };
   const apply = v => { window.PB_CONSENSO = !!v; const g = v ? 'granted' : 'denied';
     window.gtag && gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: 'denied' });   // misura sì, personalizzazione degli annunci no
+    if (window.fbq) fbq('consent', v ? 'grant' : 'revoke');   // revoca nella stessa pagina: il pixel di Meta smette di inviare
     if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   if (saved === null) { shareConsent(null);   // nessuna scelta v2: un cookie condiviso rimasto da prima non vale per l'app
