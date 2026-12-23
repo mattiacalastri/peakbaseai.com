@@ -262,7 +262,8 @@ function pbRegistrazione(base, sito, email) {
     window.gtag && gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: 'denied' });   // misura sì, personalizzazione degli annunci no
     if (v) window.PB_LOAD_GTM && window.PB_LOAD_GTM(); };
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  if (saved === null) { ck && setTimeout(() => {   // ricontrolla: la scelta può essere arrivata da un'altra scheda
+  if (saved === null) { shareConsent(null);   // nessuna scelta v2: un cookie condiviso rimasto da prima non vale per l'app
+    ck && setTimeout(() => {   // ricontrolla: la scelta può essere arrivata da un'altra scheda
     let ora = null; try { ora = localStorage.getItem(KEY); } catch (e) {}
     if (ora === null) ck.setAttribute('data-show', '');
   }, 900); } else { apply(saved === '1'); shareConsent(saved === '1'); }
