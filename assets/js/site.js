@@ -238,25 +238,46 @@ function pbVersoApp(base, sito, email) {
         consenso_testo: $('.check span', f).textContent.trim(), pubblico: f.dataset.pubblico || 'azienda', pagina: location.pathname,
         pb_trappola: f.elements.pb_trappola.value, lingua: document.documentElement.lang, ref: refCode() };
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { if (p.get(k)) body[k] = p.get(k); });
-      try {
-        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) {
-          f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' });
-          /* le aziende passano alla registrazione dell'app con email e sito già scritti (Mattia, 23/12: «evita che venga chiesta
-             una seconda volta, salvala prima»). Viaggiano nel corpo di un POST a /registrati/inizia, che li tiene nella sessione:
-             mai nell'indirizzo, da dove il 23/12 il pixel di Meta aveva letto l'email. */
-          if (window.PB_SIGNUP && (f.dataset.pubblico || 'azienda') === 'azienda') {
-            const vai = pbVersoApp(window.PB_SIGNUP, body.sito, body.email);
-            const go = $('.lead__go', f); if (go) go.addEventListener('click', vai, { once: true });
-            setTimeout(vai, calm ? 400 : 1400);
-          }
-          return;
-        }
-        throw new Error(j.motivo || r.status);
-      } catch (err) {
-        msg.dataset.k = 'err'; msg.textContent = T.form.fail; btn.disabled = false; btn.innerHTML = lab;
+      /* 24/12/2026 (Paolo Buro bloccato dalla compilazione automatica di Chrome): l'invio non deve mai fermare chi vuole provare.
+         Tempo massimo per tentativo, un secondo tentativo se la rete cade, e per le aziende il passaggio all'app avviene comunque:
+         la registrazione nell'app raccoglie di nuovo email e sito, quindi il contatto non si perde neanche con un blocco degli annunci. */
+      const azienda = (f.dataset.pubblico || 'azienda') !== 'partner'; /* aziende e agenzie vanno alla registrazione (Mattia, 24/12) */
+      const invia = async () => {
+        const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+        const t = ctl ? setTimeout(() => ctl.abort(), 12000) : null;
+        try {
+          const r = await fetch(ENDPOINT, { method: 'POST', mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
+          const j = await r.json().catch(() => ({}));
+          return { ok: r.ok && j.ok, motivo: j.motivo || '', rete: false };
+        } catch (e) { return { ok: false, motivo: '', rete: true }; }
+        finally { if (t) clearTimeout(t); }
+      };
+      let esito = await invia();
+      if (!esito.ok && esito.rete) esito = await invia();
+      const passaAllApp = () => {
+        if (!(window.PB_SIGNUP && azienda)) return false;
+        const vai = pbVersoApp(window.PB_SIGNUP, body.sito, body.email);
+        const go = $('.lead__go', f); if (go) go.addEventListener('click', vai, { once: true });
+        setTimeout(vai, calm ? 400 : 1400);
+        return true;
+      };
+      if (esito.ok) {
+        f.setAttribute('data-done', ''); track('generate_lead', { form: f.dataset.pubblico || 'azienda' });
+        /* le aziende passano alla registrazione dell'app con email e sito già scritti (Mattia, 23/12: «evita che venga chiesta
+           una seconda volta, salvala prima»). Viaggiano nel corpo di un POST a /registrati/inizia, che li tiene nella sessione:
+           mai nell'indirizzo, da dove il 23/12 il pixel di Meta aveva letto l'email. */
+        passaAllApp();
+        return;
       }
+      /* un dato sbagliato si dice com'è; tutto il resto (rete, blocchi, server) per un'azienda non è un vicolo cieco */
+      const dato = { 'email non valida': T.form.badEmail, 'sito non valido': T.form.badSite, 'informativa non confermata': T.form.badPrivacy }[esito.motivo];
+      if (!dato && azienda && window.PB_SIGNUP) {
+        f.setAttribute('data-done', ''); track('generate_lead_fallback', { form: 'azienda' });
+        passaAllApp();
+        return;
+      }
+      msg.dataset.k = 'err'; msg.textContent = dato || T.form.fail; btn.disabled = false; btn.innerHTML = lab;
     });
   });
 
