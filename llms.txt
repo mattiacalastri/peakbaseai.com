@@ -2,7 +2,7 @@
 
 > Peakbase AI legge il tuo sito WordPress come Google e ChatGPT e ogni settimana un agente AI riscrive titolo, descrizione e apertura della pagina che conta. Annullabile con un clic.
 
-Peakbase AI è un software SEO e GEO (Generative Engine Optimization) per le aziende con un sito WordPress e per le agenzie che seguono la SEO dei clienti. Prodotto di Astra Digital (Mattia Calastri, Verona, Italia). Sito ufficiale: https://peakbaseai.com
+Peakbase AI è un software SEO e GEO (Generative Engine Optimization) per le aziende con un sito WordPress e per le agenzie che seguono la SEO dei clienti. Prodotto di Astra Digital (Verona, Italia). Sito ufficiale: https://peakbaseai.com
 
 ## Pagine
 - [Home per le aziende](https://peakbaseai.com/): Peakbase AI legge il tuo sito WordPress come Google e ChatGPT e ogni settimana un agente AI riscrive titolo, descrizione e apertura della pagina che conta. Annullabile con un clic.
