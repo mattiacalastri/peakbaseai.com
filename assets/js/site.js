@@ -236,7 +236,7 @@ function pbVersoApp(base, sito, email) {
       const p = new URLSearchParams(location.search);
       const body = { sito: norm(sito.value), email: em, nome: f.elements.nome.value.trim(), privacy: true,
         consenso_testo: $('.check span', f).textContent.trim(), pubblico: f.dataset.pubblico || 'azienda', pagina: location.pathname,
-        azienda_url: f.elements.azienda_url.value, lingua: document.documentElement.lang, ref: refCode() };
+        pb_trappola: f.elements.pb_trappola.value, lingua: document.documentElement.lang, ref: refCode() };
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(k => { if (p.get(k)) body[k] = p.get(k); });
       try {
         const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body) });
