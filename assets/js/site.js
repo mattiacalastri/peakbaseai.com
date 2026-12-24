@@ -250,11 +250,12 @@ function pbVersoApp(base, sito, email) {
             body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
           const j = await r.json().catch(() => ({}));
           return { ok: r.ok && j.ok, motivo: j.motivo || '', rete: false };
-        } catch (e) { return { ok: false, motivo: '', rete: true }; }
+        } catch (e) { return { ok: false, motivo: '', rete: true, scaduto: !!(e && e.name === 'AbortError') }; }
         finally { if (t) clearTimeout(t); }
       };
       let esito = await invia();
-      if (!esito.ok && esito.rete) esito = await invia();
+      /* si ritenta solo se la richiesta non è partita; dopo un tempo scaduto il server potrebbe averla già presa (niente doppioni) */
+      if (!esito.ok && esito.rete && !esito.scaduto) esito = await invia();
       const passaAllApp = () => {
         if (!(window.PB_SIGNUP && azienda)) return false;
         const vai = pbVersoApp(window.PB_SIGNUP, body.sito, body.email);
