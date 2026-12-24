@@ -683,7 +683,7 @@ section{position:relative}
 .works-row .works svg{width:15px;height:15px;flex-shrink:0}
 .works-lbl{width:100%;font:600 12px/1 var(--body);color:var(--muted);margin:4px 0 2px}
 .works-lbl--soon{margin-top:8px}
-.works--soon{opacity:.62;filter:grayscale(.35)}
+.works--soon{opacity:.9}
 .works--soon:hover{opacity:1;filter:none}
 
 /* ── pagina 404 ── */
@@ -709,3 +709,54 @@ section{position:relative}
 .agent--on{background:linear-gradient(135deg,var(--lime-soft),#fff 70%);box-shadow:inset 0 0 0 1px rgba(11,107,79,.14)}
 @media(max-width:480px){.agent .peaky{--pk:56px!important}}
 @media(prefers-reduced-motion:reduce){.agent:hover .peaky{transform:none}}
+/* god-mode 24/12: apertura delle domande morbida (altezza + dissolvenza) */
+:root{interpolate-size:allow-keywords}
+.faq details::details-content{block-size:0;overflow:hidden;opacity:0;transform:translateY(-4px);transition:block-size .42s cubic-bezier(.22,1,.36,1),opacity .32s ease,transform .42s cubic-bezier(.22,1,.36,1),content-visibility .42s allow-discrete}
+.faq details[open]::details-content{block-size:auto;opacity:1;transform:none}
+.faq details{transition:border-color .25s,box-shadow .3s}
+.faq details[open]{box-shadow:0 10px 30px rgba(11,107,79,.08)}
+/* god-mode 24/12: la squadra degli agenti ai lati della scimmia nella chiamata finale */
+.gm-squadra{position:absolute;top:-72px;left:0;right:0;height:0;pointer-events:none}
+.gm-ag{position:absolute;margin:0;width:120px;text-align:center;}
+.gm-ag video{filter:drop-shadow(0 12px 16px rgba(11,63,45,.2));animation:gm-gal 4.5s ease-in-out infinite}
+.gm-ag--dx video{animation-delay:-2.2s}
+.gm-ag video{width:120px;height:120px;display:block}
+.gm-ag figcaption{font:600 11.5px/1 var(--body);color:var(--green-deep);margin-top:4px}
+@keyframes gm-gal{0%,100%{transform:translateY(0) rotate(var(--rz,0deg))}50%{transform:translateY(-6px) rotate(var(--rz,0deg))}}
+@media (max-width:640px){.gm-ag{width:56px}.gm-ag video{width:56px;height:56px}.gm-ag--sx:first-child,.gm-ag--dx:last-child{display:none}}
+/* god-mode 24/12: il box finale ha il bordo alto ad arco, gli agenti lo seguono */
+#prova-fine .final__box{border-top-left-radius:50% 140px;border-top-right-radius:50% 140px}
+#prova-fine .final__box{corner-bottom-left-shape:squircle;corner-bottom-right-shape:squircle;border-bottom-left-radius:48px;border-bottom-right-radius:48px}
+#prova-fine .final__mascot{margin-top:-222px;margin-bottom:70px}
+#prova-fine .final__box::before{border-radius:inherit;inset:-1px}
+#prova-fine .final__box{overflow:visible;background-clip:padding-box}
+#prova-fine .final__box{padding-top:150px}
+/* god-mode 24/12: prezzi più accattivanti */
+@property --gm-ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+#prezzi .prices{gap:28px;align-items:center}
+#prezzi .price{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+#prezzi .price:not(.price--main){background:linear-gradient(180deg,#fff,#fbfcf8);opacity:.96}
+#prezzi .price:hover{transform:translateY(-6px)}
+#prezzi .price--main{position:relative;border:0;padding:40px 34px;background:
+  linear-gradient(#fff,#fff) padding-box,
+  conic-gradient(from var(--gm-ang),#0B6B4F,#CDF56A,#0B6B4F 40%,#CDF56A 70%,#0B6B4F) border-box;
+  border:2px solid transparent;box-shadow:0 30px 60px -24px rgba(11,107,79,.35),0 0 0 8px rgba(205,245,106,.18);
+  animation:gm-giro 6s linear infinite;transform:scale(1.03)}
+#prezzi .price--main:hover{transform:scale(1.03) translateY(-6px)}
+@keyframes gm-giro{to{--gm-ang:360deg}}
+#prezzi .price--main::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(420px 220px at 85% 0%,rgba(205,245,106,.35),transparent 70%)}
+#prezzi .price--main .price__n{font-size:3.4rem;letter-spacing:-.03em;color:#0B3F2D}
+#prezzi .price--main .btn{box-shadow:0 14px 30px -10px rgba(11,107,79,.55);transition:transform .2s,box-shadow .2s}
+#prezzi .price--main .btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px -10px rgba(11,107,79,.6)}
+.gm-peek{position:absolute;top:-62px;right:26px;width:92px;height:92px;filter:drop-shadow(0 12px 14px rgba(11,63,45,.25));animation:gm-gal 4.5s ease-in-out infinite;z-index:2}
+.gm-badge{position:absolute;top:-14px;left:30px;background:#0B6B4F;color:#CDF56A;font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;box-shadow:0 8px 18px -6px rgba(11,107,79,.6);z-index:2}
+@media (prefers-reduced-motion:reduce){#prezzi .price--main,.gm-peek{animation:none}}
+#prezzi .billing{margin-bottom:64px}
+.gm-peek{top:-48px;right:22px;width:124px;height:124px}
+.gm-peek{top:18px;right:18px}
+.gm-lista{font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);margin:14px 0 2px}
+#prezzi .gm-benefici li{font-size:15.5px;line-height:1.45}
+#prezzi .gm-benefici b{color:#0B3F2D}
+#prezzi .gm-include{margin-top:4px}
+#prezzi .gm-include li{font-size:14px;color:var(--ink-2)}
