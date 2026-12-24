@@ -254,7 +254,8 @@ function pbVersoApp(base, sito, email) {
         finally { if (t) clearTimeout(t); }
       };
       let esito = await invia();
-      /* si ritenta solo se la richiesta non è partita; dopo un tempo scaduto il server potrebbe averla già presa (niente doppioni) */
+      /* si ritenta solo un errore di rete veloce, mai un tempo scaduto (il server potrebbe averla già presa). Un errore di rete può
+         comunque arrivare dopo che il server l'ha presa: il doppione costa al più una nota e un avviso in più, il contatto si aggiorna per email */
       if (!esito.ok && esito.rete && !esito.scaduto) esito = await invia();
       const passaAllApp = () => {
         if (!(window.PB_SIGNUP && azienda)) return false;
